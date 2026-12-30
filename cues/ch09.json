@@ -255,7 +255,7 @@
   {
    "i": 9,
    "ko": "인증샷",
-   "ro": "in-jeung-syap",
+   "ro": "in-jeung-syat",
    "en": "The photo for the feed.",
    "ens": "“The photo for the feed.”",
    "t": [
@@ -339,7 +339,7 @@
   {
    "i": 12,
    "ko": "댓글 봤어?",
-   "ro": "dae-keul bwa-sseo?",
+   "ro": "dae-kkeul bwa-sseo?",
    "en": "Check the comments.",
    "ens": "“Check the comments. / Did you see what they wrote?”",
    "t": [

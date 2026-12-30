@@ -102,11 +102,11 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 .speed{display:flex; align-items:center; gap:10px; border-top:1px dashed var(--rule); padding-top:12px}
 .slabel{font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--faint); flex:none}
 .speed-btns{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:1}
-.speed-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:8px 0; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; font-family:var(--sans)}
+.speed-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:10px; padding:11px 0; font-size:13px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; font-family:var(--sans); min-height:44px}
 .speed-btns button.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
 .repeat{display:flex; align-items:center; gap:10px; margin-top:9px}
 .repeat-btns{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; flex:1}
-.repeat-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:7px 0; font-size:11.5px; font-weight:700; color:var(--ink-2); cursor:pointer; font-family:var(--sans)}
+.repeat-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:10px; padding:11px 0; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; font-family:var(--sans); min-height:44px}
 .repeat-btns button.on{background:var(--teal); border-color:var(--teal); color:#FFF8EC}
 .speed-hint{font-size:11px; line-height:1.4; color:var(--muted); margin-top:9px}
 .speed-hint b{color:var(--burgundy)}
@@ -114,19 +114,22 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 /* ───────── cue list ───────── */
 .cuenote{font-size:10.5px; line-height:1.45; color:var(--muted); margin:-4px 0 8px}
 .cuenote b{color:var(--ink-2); font-weight:700}
-.cue-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--rule-2)}
+.cue-row{display:flex; align-items:center; gap:10px; padding:10px 6px; margin:0 -6px; border-top:1px solid var(--rule-2); cursor:pointer; border-radius:0; transition:background .15s}
+.cue-row:active{background:var(--paper-2)}
+.cue-row.act{background:var(--teal-bg); border-radius:10px; box-shadow:inset 3px 0 0 var(--teal)}
 .cue-row:first-child{border-top:0; padding-top:2px}
 .cue-n{font-family:var(--serif); font-weight:700; color:var(--coral); font-size:15px; min-width:20px}
 .cue-mid{flex:1; min-width:0}
 .cue-k{font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.15}
-.cue-k small{font-size:10.5px; color:var(--faint); font-weight:600; margin-left:5px; letter-spacing:.02em}
+.cue-k small{font-size:10.5px; color:var(--faint); font-weight:600; margin-left:5px; letter-spacing:.02em; white-space:nowrap}
+.cue-row.act .cue-k{color:var(--teal)}
 .cue-e{font-size:11px; color:var(--muted); line-height:1.25; margin-top:1px}
 .cue-ex{font-size:11px; color:var(--teal); line-height:1.3; margin-top:2px; font-weight:600}
-.cue-chips{display:flex; gap:4px; flex:none; flex-wrap:wrap; justify-content:flex-end; max-width:158px}
-.chip{border:1px solid var(--rule); background:var(--paper); border-radius:8px; padding:5px 5px 4px; font-size:10px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; line-height:1.1; text-align:center; min-width:42px; font-family:var(--sans)}
-.chip i{display:block; font-style:normal; font-size:8.5px; color:var(--faint); font-weight:600; margin-top:1px}
-.chip.act{background:var(--teal-bg); border-color:var(--teal); color:var(--teal)}
-.chip.act i{color:var(--teal)}
+.cue-chips{display:flex; gap:4px; flex:none; flex-wrap:wrap; justify-content:flex-end; max-width:162px}
+.chip{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:8px 6px 7px; font-size:11px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; line-height:1.1; text-align:center; min-width:46px; min-height:44px; font-family:var(--sans)}
+.chip i{display:block; font-style:normal; font-size:9px; color:var(--faint); font-weight:600; margin-top:2px}
+.chip.act{background:var(--teal); border-color:var(--teal); color:#FFF8EC}
+.chip.act i{color:#DCEDE8}
 .chip.ex{min-width:58px}
 .intro-link{border:0; background:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; padding:0; margin-bottom:6px; text-decoration:underline; text-underline-offset:2px; font-family:var(--sans)}
 
@@ -251,7 +254,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
 
     <!-- ───── ON THIS TRACK ───── -->
     <section class="card" id="cueCard" aria-label="Track contents">
-      <div class="card-h"><h3>On this track</h3><span>tap a time to jump</span></div>
+      <div class="card-h"><h3>On this track</h3><span>tap a row to jump</span></div>
       <p class="cuenote" id="cueNote"><b>0.78× / 0.88× / 1.00×</b> · gaps 2.8 s / 2.8 s / 3.2 s+ · 15 expressions</p>
       <button class="intro-link" id="introLink" type="button">↺ Intro · 0:00</button>
       <div id="cueRows"></div>
@@ -282,6 +285,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
           <li>Missed a line? Tap <kbd>−5s</kbd>, or tap its time under <b>On this track</b>.</li>
           <li>No need to look at the screen: one chapter is only about three and a half minutes. Listen on the bus and repeat under your breath — then write by hand at your desk.</li>
           <li>Do one page a day (three expressions). A chapter takes a week; the whole book takes ten.</li>
+          <li>Tap any <b>expression row</b> under “On this track” to restart it from the slow round. While a track plays, the page asks your phone to keep the screen on (browsers that allow it) and shows the track on the lock screen.</li>
           <li>On the bonus track, each shorthand is read three times too, followed by the example line from page 87 of the book — say it with the narrator.</li>
         </ul>
       </div>
@@ -1339,7 +1343,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
    {
     "i": 2,
     "ko": "땡긴다",
-    "ro": "tteng-gin-da",
+    "ro": "ttaeng-gin-da",
     "en": "I'm craving it.",
     "t": [
      20.668,
@@ -1403,7 +1407,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
    {
     "i": 6,
     "ko": "쫄깃하다",
-    "ro": "jjol-ggit-ha-da",
+    "ro": "jjol-git-ha-da",
     "en": "So chewy and springy.",
     "t": [
      75.796,
@@ -2459,7 +2463,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
    {
     "i": 9,
     "ko": "인증샷",
-    "ro": "in-jeung-syap",
+    "ro": "in-jeung-syat",
     "en": "The photo for the feed.",
     "t": [
      103.753,
@@ -2507,7 +2511,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
    {
     "i": 12,
     "ko": "댓글 봤어?",
-    "ro": "dae-keul bwa-sseo?",
+    "ro": "dae-kkeul bwa-sseo?",
     "en": "Check the comments.",
     "t": [
      145.52,
@@ -2875,7 +2879,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
    {
     "i": 3,
     "ko": "ㅠㅠ",
-    "ro": "yu-yu · oo-oo",
+    "ro": "yu-yu",
     "en": "crying",
     "t": [
      62.68,
@@ -3022,15 +3026,16 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
   function buildTL(t){
     var out = [{t:0, step:null, text:"Intro · Listen, repeat out loud, write ×3"}];
     t.items.forEach(function(e){
+      var tag = pct(e.i) + " " + e.ko;
       e.t.forEach(function(ts, r){
-        out.push({t:ts, step:"listen", text:"LISTEN · " + e.ko + " — " + ROUNDS[r]});
+        out.push({t:ts, step:"listen", text:"LISTEN · " + tag + " — " + ROUNDS[r]});
       });
-      out.push({t:e.gap[0], step:"repeat", text:"REPEAT · " + e.ko + " — say it out loud"});
-      out.push({t:e.gap[1], step:"repeat", text:"REPEAT · " + e.ko + " — say it out loud"});
-      out.push({t:e.write, step:"write", text:"WRITE · " + e.ko + " — say it once more, then write it 3×"});
+      out.push({t:e.gap[0], step:"repeat", text:"REPEAT · " + tag + " — say it out loud"});
+      out.push({t:e.gap[1], step:"repeat", text:"REPEAT · " + tag + " — say it out loud"});
+      out.push({t:e.write, step:"write", text:"WRITE · " + tag + " — say it once more, then write it 3×"});
       if(e.ex != null){
-        out.push({t:e.ex, step:"listen", text:"LISTEN · " + e.exko + " — example line"});
-        out.push({t:e.exg, step:"repeat", text:"REPEAT · " + e.exko + " — your turn"});
+        out.push({t:e.ex, step:"listen", text:"LISTEN · " + pct(e.i) + " " + e.exko + " — example line"});
+        out.push({t:e.exg, step:"repeat", text:"REPEAT · " + pct(e.i) + " " + e.exko + " — your turn"});
       }
     });
     out.sort(function(a,b){ return a.t - b.t; });
@@ -3070,6 +3075,10 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
     t.items.forEach(function(e, idx){
       var row = document.createElement("div");
       row.className = "cue-row";
+      row.dataset.t = e.t[0];
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.setAttribute("aria-label", "Jump to " + pct(e.i) + " " + e.ko + " from the slow round");
       var chips = "";
       e.t.forEach(function(ts, r){
         chips += '<button class="chip" type="button" data-t="' + ts + '" aria-label="Jump to ' + e.ko + ' ' + ROUNDS[r] + '">' +
@@ -3113,6 +3122,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
     $("pEyebrow").textContent = c.kind === "bonus" ? "Bonus track · Track 11 of 11" : "Chapter " + c.num + " · Track " + (cur + 1) + " of 11";
     renderNav();
     renderCues();
+    updateMediaSession();
     tDur.textContent = fmt(curDur);
     tCur.textContent = "0:00";
     fill.style.width = "0%"; knob.style.left = "0%";
@@ -3152,6 +3162,9 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
       chips[k].classList.toggle("act", on);
       if(on) active = chips[k];
     }
+    var rows = document.querySelectorAll("#cueRows .cue-row");
+    var activeRow = active ? active.closest(".cue-row") : null;
+    for(var r=0; r<rows.length; r++){ rows[r].classList.toggle("act", rows[r] === activeRow); }
     if(active && active.scrollIntoView && !dragging){
       // keep active chip visible without moving the page
       var box = $("cueRows");
@@ -3180,11 +3193,46 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
     playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
     if(playing){ cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
   }
-  function playAudio(){
-    var pr = audio.play();
-    if(pr && pr.catch) pr.catch(function(){ setPlayUI(false); });
+  // ── screen wake lock + lock-screen controls ──
+  var wakeLock = null;
+  function requestWake(){
+    if(!("wakeLock" in navigator) || wakeLock) return;
+    try{
+      navigator.wakeLock.request("screen").then(function(wl){
+        wakeLock = wl;
+        wl.addEventListener("release", function(){ wakeLock = null; });
+      }).catch(function(){});
+    }catch(e){}
   }
-  function pauseAudio(){ audio.pause(); setPlayUI(false); }
+  function releaseWake(){
+    if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock = null; }
+  }
+  function updateMediaSession(){
+    if(!("mediaSession" in navigator)) return;
+    try{
+      var c = TRACKS[cur];
+      if(typeof MediaMetadata !== "undefined"){
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: (c.kind === "bonus" ? "Bonus" : "Ch. " + c.num) + " · " + c.title + " · " + c.kr,
+          artist: "The Real Korean Series · Book 01",
+          album: "K-Drama & Variety Real Korean — Audio Companion"
+        });
+      }
+      navigator.mediaSession.setActionHandler("play", playAudio);
+      navigator.mediaSession.setActionHandler("pause", pauseAudio);
+      navigator.mediaSession.setActionHandler("previoustrack", function(){ select((cur + TRACKS.length - 1) % TRACKS.length, true); });
+      navigator.mediaSession.setActionHandler("nexttrack", function(){ nextTrack(true); });
+      navigator.mediaSession.setActionHandler("seekbackward", function(){ seek((audio.currentTime || 0) - 5, false); });
+      navigator.mediaSession.setActionHandler("seekforward", function(){ seek((audio.currentTime || 0) + 5, false); });
+    }catch(e){}
+  }
+  function playAudio(){
+    if(audio.readyState < 3){ nowLine.textContent = "Loading track…"; }
+    requestWake();
+    var pr = audio.play();
+    if(pr && pr.catch) pr.catch(function(){ setPlayUI(false); releaseWake(); });
+  }
+  function pauseAudio(){ audio.pause(); setPlayUI(false); releaseWake(); }
   function toggle(){ if(audio.paused) playAudio(); else pauseAudio(); }
   function seek(sec, autoplay){
     var d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
@@ -3242,8 +3290,17 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
   });
   $("cueRows").addEventListener("click", function(ev){
     var b = ev.target.closest(".chip");
-    if(!b) return;
-    seek(+b.dataset.t, true);
+    if(b){ seek(+b.dataset.t, true); return; }
+    var row = ev.target.closest(".cue-row");
+    if(row && row.dataset.t != null) seek(+row.dataset.t, true);
+  });
+  $("cueRows").addEventListener("keydown", function(ev){
+    if(ev.key !== "Enter" && ev.key !== " ") return;
+    var row = ev.target.closest(".cue-row");
+    if(row && ev.target === row && row.dataset.t != null){ seek(+row.dataset.t, true); ev.preventDefault(); }
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && !audio.paused) requestWake();
   });
 
   // scrub: tap or drag
@@ -3281,8 +3338,10 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
   });
   audio.addEventListener("play", function(){ setPlayUI(true); });
   audio.addEventListener("pause", function(){ setPlayUI(false); renderProgress(); });
+  audio.addEventListener("waiting", function(){ if(!audio.paused) nowLine.textContent = "Buffering…"; });
+  audio.addEventListener("playing", function(){ updateMediaSession(); });
   audio.addEventListener("ended", function(){
-    setPlayUI(false); renderProgress();
+    setPlayUI(false); renderProgress(); releaseWake();
     if(repeatMode === "one"){
       audio.currentTime = 0; playAudio();
     } else if(repeatMode === "all"){
