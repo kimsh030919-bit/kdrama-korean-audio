@@ -1,0 +1,1517 @@
+{
+ "slug": "ch04",
+ "anchor": "#ch04",
+ "num": "04",
+ "title": "Dating & Flirting",
+ "kr": "썸 · 연애",
+ "kind": "chapter",
+ "file": "audio/ch04.mp3",
+ "total_seconds": 200.991,
+ "mp3_seconds": 200.991,
+ "mp3_bytes": 2413307,
+ "sample_rate_hz": 44100,
+ "channels": 1,
+ "bitrate_kbps": 96,
+ "voice": "ko-kr-assistant-3",
+ "intro_voice": "Aoede",
+ "intro_text": "Chapter Four. Listen carefully, repeat out loud, and write each expression three times.",
+ "rule": {
+  "speeds": [
+   0.78,
+   0.88,
+   1.0
+  ],
+  "gap_factor": 1.45,
+  "gap_min_rounds_1_2": 2.8,
+  "gap_min_round_3": 3.2,
+  "pause_after_intro": 1.0,
+  "pause_between_items": 1.2
+ },
+ "items": [
+  {
+   "i": 1,
+   "ko": "설렌다",
+   "ro": "seol-len-da",
+   "en": "I've got butterflies.",
+   "ens": "“I've got butterflies.”",
+   "t": [
+    6.49,
+    10.311,
+    14.014
+   ],
+   "gap": [
+    7.511,
+    11.214
+   ],
+   "write": 14.824,
+   "durs": [
+    1.021,
+    0.903,
+    0.81
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 18.024
+  },
+  {
+   "i": 2,
+   "ko": "심쿵",
+   "ro": "sim-kung",
+   "en": "My heart skipped.",
+   "ens": "“My heart skipped. / That killed me (in a good way).”",
+   "t": [
+    19.374,
+    23.087,
+    26.698
+   ],
+   "gap": [
+    20.287,
+    23.898
+   ],
+   "write": 27.418,
+   "durs": [
+    0.913,
+    0.811,
+    0.72
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 30.618
+  },
+  {
+   "i": 3,
+   "ko": "썸",
+   "ro": "sseom",
+   "en": "More than friends, less than dating.",
+   "ens": "“More than friends, less than dating.”",
+   "t": [
+    31.968,
+    35.429,
+    38.822
+   ],
+   "gap": [
+    32.629,
+    36.022
+   ],
+   "write": 39.352,
+   "durs": [
+    0.66,
+    0.593,
+    0.53
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 42.552
+  },
+  {
+   "i": 4,
+   "ko": "밀당?",
+   "ro": "mil-dang?",
+   "en": "Playing hard to get.",
+   "ens": "“Playing hard to get.”",
+   "t": [
+    43.902,
+    47.234,
+    50.508
+   ],
+   "gap": [
+    44.434,
+    47.708
+   ],
+   "write": 50.938,
+   "durs": [
+    0.532,
+    0.474,
+    0.43
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 54.138
+  },
+  {
+   "i": 5,
+   "ko": "어장관리",
+   "ro": "eo-jang-gwan-ri",
+   "en": "Keeping someone on the hook.",
+   "ens": "“Keeping someone on the hook. / Leading them on.”",
+   "t": [
+    55.488,
+    59.194,
+    62.803
+   ],
+   "gap": [
+    56.394,
+    60.003
+   ],
+   "write": 63.533,
+   "durs": [
+    0.905,
+    0.809,
+    0.73
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 66.733
+  },
+  {
+   "i": 6,
+   "ko": "애교",
+   "ro": "ae-gyo",
+   "en": "Acting cute.",
+   "ens": "“Acting cute. / Charm offensive.”",
+   "t": [
+    68.083,
+    71.362,
+    74.585
+   ],
+   "gap": [
+    68.562,
+    71.785
+   ],
+   "write": 74.975,
+   "durs": [
+    0.479,
+    0.423,
+    0.39
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 78.175
+  },
+  {
+   "i": 7,
+   "ko": "귀여워",
+   "ro": "gwi-yeo-wo",
+   "en": "So cute!",
+   "ens": "“So cute! / Adorable.”",
+   "t": [
+    79.525,
+    83.602,
+    87.54
+   ],
+   "gap": [
+    80.802,
+    84.74
+   ],
+   "write": 88.554,
+   "durs": [
+    1.277,
+    1.137,
+    1.014
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 91.753
+  },
+  {
+   "i": 8,
+   "ko": "직진",
+   "ro": "jik-jin",
+   "en": "Make your move.",
+   "ens": "“Make your move. / Go for it, no games.”",
+   "t": [
+    93.103,
+    96.608,
+    100.031
+   ],
+   "gap": [
+    93.808,
+    97.231
+   ],
+   "write": 100.592,
+   "durs": [
+    0.705,
+    0.623,
+    0.561
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 103.792
+  },
+  {
+   "i": 9,
+   "ko": "마음에 들어",
+   "ro": "ma-eum-e deul-eo",
+   "en": "I like it.",
+   "ens": "“I like it. / It's exactly my taste.”",
+   "t": [
+    105.142,
+    108.783,
+    112.329
+   ],
+   "gap": [
+    105.983,
+    109.529
+   ],
+   "write": 112.999,
+   "durs": [
+    0.841,
+    0.746,
+    0.67
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 116.199
+  },
+  {
+   "i": 10,
+   "ko": "너 좋아해",
+   "ro": "neo jo-a-hae",
+   "en": "I like you.",
+   "ens": "“I like you.”",
+   "t": [
+    117.549,
+    123.279,
+    128.328
+   ],
+   "gap": [
+    119.889,
+    125.338
+   ],
+   "write": 130.158,
+   "durs": [
+    2.34,
+    2.059,
+    1.83
+   ],
+   "gaps": [
+    3.39,
+    2.99,
+    3.2
+   ],
+   "end": 133.358
+  },
+  {
+   "i": 11,
+   "ko": "보고 싶다",
+   "ro": "bo-go sip-da",
+   "en": "I miss you.",
+   "ens": "“I miss you.”",
+   "t": [
+    134.708,
+    138.855,
+    142.852
+   ],
+   "gap": [
+    136.055,
+    140.052
+   ],
+   "write": 143.912,
+   "durs": [
+    1.347,
+    1.197,
+    1.06
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 147.112
+  },
+  {
+   "i": 12,
+   "ko": "연락해",
+   "ro": "yeol-lak-hae",
+   "en": "Text me.",
+   "ens": "“Text me. / Call me. / Don't be a stranger.”",
+   "t": [
+    148.462,
+    152.205,
+    155.847
+   ],
+   "gap": [
+    149.405,
+    153.047
+   ],
+   "write": 156.598,
+   "durs": [
+    0.944,
+    0.842,
+    0.751
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 159.798
+  },
+  {
+   "i": 13,
+   "ko": "밥 한번 먹자",
+   "ro": "bap hanbeon meok-ja",
+   "en": "Let's grab a meal sometime.",
+   "ens": "“Let's grab a meal sometime.”",
+   "t": [
+    161.148,
+    165.107,
+    168.934
+   ],
+   "gap": [
+    162.307,
+    166.134
+   ],
+   "write": 169.854,
+   "durs": [
+    1.159,
+    1.027,
+    0.92
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 173.054
+  },
+  {
+   "i": 14,
+   "ko": "커피 한잔 할래?",
+   "ro": "keo-pi han-jjan hal-lae?",
+   "en": "Coffee, sometime?",
+   "ens": "“Coffee, sometime? / One cup, just us?”",
+   "t": [
+    174.404,
+    178.477,
+    182.408
+   ],
+   "gap": [
+    175.677,
+    179.608
+   ],
+   "write": 183.418,
+   "durs": [
+    1.273,
+    1.131,
+    1.01
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 186.618
+  },
+  {
+   "i": 15,
+   "ko": "어디까지 갔어?",
+   "ro": "eo-di-kka-ji ga-sseo?",
+   "en": "Where are you two at?",
+   "ens": "“Where are you two at? / How far along are you?”",
+   "t": [
+    187.968,
+    192.123,
+    196.121
+   ],
+   "gap": [
+    189.323,
+    193.321
+   ],
+   "write": 197.191,
+   "durs": [
+    1.355,
+    1.199,
+    1.07
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 200.391
+  }
+ ],
+ "timeline": [
+  {
+   "kind": "intro",
+   "start": 0.0,
+   "dur": 5.34,
+   "note": "English intro · Aoede",
+   "text": "Chapter Four. Listen carefully, repeat out loud, and write each expression three times."
+  },
+  {
+   "kind": "pause",
+   "start": 5.34,
+   "dur": 1.0,
+   "note": "breath before first item"
+  },
+  {
+   "kind": "chime",
+   "start": 6.34,
+   "dur": 0.15,
+   "note": "bell before item 01",
+   "item": 1
+  },
+  {
+   "kind": "speech",
+   "start": 6.49,
+   "dur": 1.021,
+   "note": "item 01 「설렌다」 round 1 · 0.78x · 1.02s",
+   "item": 1,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "설렌다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 7.511,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 1,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 10.311,
+   "dur": 0.903,
+   "note": "item 01 「설렌다」 round 2 · 0.88x · 0.90s",
+   "item": 1,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "설렌다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 11.214,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 1,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 14.014,
+   "dur": 0.81,
+   "note": "item 01 「설렌다」 round 3 · 1.00x · 0.81s",
+   "item": 1,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "설렌다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 14.824,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 1,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 18.024,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 19.224,
+   "dur": 0.15,
+   "note": "bell before item 02",
+   "item": 2
+  },
+  {
+   "kind": "speech",
+   "start": 19.374,
+   "dur": 0.913,
+   "note": "item 02 「심쿵」 round 1 · 0.78x · 0.91s",
+   "item": 2,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "심쿵"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 20.287,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 2,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 23.087,
+   "dur": 0.811,
+   "note": "item 02 「심쿵」 round 2 · 0.88x · 0.81s",
+   "item": 2,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "심쿵"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 23.898,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 2,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 26.698,
+   "dur": 0.72,
+   "note": "item 02 「심쿵」 round 3 · 1.00x · 0.72s",
+   "item": 2,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "심쿵"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 27.418,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 2,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 30.618,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 31.818,
+   "dur": 0.15,
+   "note": "bell before item 03",
+   "item": 3
+  },
+  {
+   "kind": "speech",
+   "start": 31.968,
+   "dur": 0.66,
+   "note": "item 03 「썸」 round 1 · 0.78x · 0.66s",
+   "item": 3,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "썸"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 32.629,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 3,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 35.429,
+   "dur": 0.593,
+   "note": "item 03 「썸」 round 2 · 0.88x · 0.59s",
+   "item": 3,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "썸"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 36.022,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 3,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 38.822,
+   "dur": 0.53,
+   "note": "item 03 「썸」 round 3 · 1.00x · 0.53s",
+   "item": 3,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "썸"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 39.352,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 3,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 42.552,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 43.752,
+   "dur": 0.15,
+   "note": "bell before item 04",
+   "item": 4
+  },
+  {
+   "kind": "speech",
+   "start": 43.902,
+   "dur": 0.532,
+   "note": "item 04 「밀당?」 round 1 · 0.78x · 0.53s",
+   "item": 4,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "밀당?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 44.434,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 4,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 47.234,
+   "dur": 0.474,
+   "note": "item 04 「밀당?」 round 2 · 0.88x · 0.47s",
+   "item": 4,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "밀당?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 47.708,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 4,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 50.508,
+   "dur": 0.43,
+   "note": "item 04 「밀당?」 round 3 · 1.00x · 0.43s",
+   "item": 4,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "밀당?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 50.938,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 4,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 54.138,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 55.338,
+   "dur": 0.15,
+   "note": "bell before item 05",
+   "item": 5
+  },
+  {
+   "kind": "speech",
+   "start": 55.488,
+   "dur": 0.905,
+   "note": "item 05 「어장관리」 round 1 · 0.78x · 0.91s",
+   "item": 5,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "어장관리"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 56.394,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 5,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 59.194,
+   "dur": 0.809,
+   "note": "item 05 「어장관리」 round 2 · 0.88x · 0.81s",
+   "item": 5,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "어장관리"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 60.003,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 5,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 62.803,
+   "dur": 0.73,
+   "note": "item 05 「어장관리」 round 3 · 1.00x · 0.73s",
+   "item": 5,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "어장관리"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 63.533,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 5,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 66.733,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 67.933,
+   "dur": 0.15,
+   "note": "bell before item 06",
+   "item": 6
+  },
+  {
+   "kind": "speech",
+   "start": 68.083,
+   "dur": 0.479,
+   "note": "item 06 「애교」 round 1 · 0.78x · 0.48s",
+   "item": 6,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "애교"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 68.562,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 6,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 71.362,
+   "dur": 0.423,
+   "note": "item 06 「애교」 round 2 · 0.88x · 0.42s",
+   "item": 6,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "애교"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 71.785,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 6,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 74.585,
+   "dur": 0.39,
+   "note": "item 06 「애교」 round 3 · 1.00x · 0.39s",
+   "item": 6,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "애교"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 74.975,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 6,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 78.175,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 79.375,
+   "dur": 0.15,
+   "note": "bell before item 07",
+   "item": 7
+  },
+  {
+   "kind": "speech",
+   "start": 79.525,
+   "dur": 1.277,
+   "note": "item 07 「귀여워」 round 1 · 0.78x · 1.28s",
+   "item": 7,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "귀여워"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 80.802,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 7,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 83.602,
+   "dur": 1.137,
+   "note": "item 07 「귀여워」 round 2 · 0.88x · 1.14s",
+   "item": 7,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "귀여워"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 84.74,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 7,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 87.54,
+   "dur": 1.014,
+   "note": "item 07 「귀여워」 round 3 · 1.00x · 1.01s",
+   "item": 7,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "귀여워"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 88.553,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 7,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 91.753,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 92.953,
+   "dur": 0.15,
+   "note": "bell before item 08",
+   "item": 8
+  },
+  {
+   "kind": "speech",
+   "start": 93.103,
+   "dur": 0.705,
+   "note": "item 08 「직진」 round 1 · 0.78x · 0.71s",
+   "item": 8,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "직진"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 93.808,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 8,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 96.608,
+   "dur": 0.623,
+   "note": "item 08 「직진」 round 2 · 0.88x · 0.62s",
+   "item": 8,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "직진"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 97.231,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 8,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 100.031,
+   "dur": 0.561,
+   "note": "item 08 「직진」 round 3 · 1.00x · 0.56s",
+   "item": 8,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "직진"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 100.592,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 8,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 103.792,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 104.992,
+   "dur": 0.15,
+   "note": "bell before item 09",
+   "item": 9
+  },
+  {
+   "kind": "speech",
+   "start": 105.142,
+   "dur": 0.841,
+   "note": "item 09 「마음에 들어」 round 1 · 0.78x · 0.84s",
+   "item": 9,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "마음에 들어"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 105.983,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 9,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 108.783,
+   "dur": 0.746,
+   "note": "item 09 「마음에 들어」 round 2 · 0.88x · 0.75s",
+   "item": 9,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "마음에 들어"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 109.529,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 9,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 112.329,
+   "dur": 0.67,
+   "note": "item 09 「마음에 들어」 round 3 · 1.00x · 0.67s",
+   "item": 9,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "마음에 들어"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 112.999,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 9,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 116.199,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 117.399,
+   "dur": 0.15,
+   "note": "bell before item 10",
+   "item": 10
+  },
+  {
+   "kind": "speech",
+   "start": 117.549,
+   "dur": 2.34,
+   "note": "item 10 「너 좋아해」 round 1 · 0.78x · 2.34s",
+   "item": 10,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "너 좋아해"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 119.889,
+   "dur": 3.39,
+   "note": "repeat aloud after round 1 · 3.39s (min 2.8s)",
+   "item": 10,
+   "round": 1,
+   "gap": 3.39
+  },
+  {
+   "kind": "speech",
+   "start": 123.279,
+   "dur": 2.059,
+   "note": "item 10 「너 좋아해」 round 2 · 0.88x · 2.06s",
+   "item": 10,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "너 좋아해"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 125.338,
+   "dur": 2.99,
+   "note": "repeat aloud after round 2 · 2.99s (min 2.8s)",
+   "item": 10,
+   "round": 2,
+   "gap": 2.99
+  },
+  {
+   "kind": "speech",
+   "start": 128.328,
+   "dur": 1.83,
+   "note": "item 10 「너 좋아해」 round 3 · 1.00x · 1.83s",
+   "item": 10,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "너 좋아해"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 130.158,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 10,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 133.358,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 134.558,
+   "dur": 0.15,
+   "note": "bell before item 11",
+   "item": 11
+  },
+  {
+   "kind": "speech",
+   "start": 134.708,
+   "dur": 1.347,
+   "note": "item 11 「보고 싶다」 round 1 · 0.78x · 1.35s",
+   "item": 11,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "보고 싶다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 136.055,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 11,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 138.855,
+   "dur": 1.197,
+   "note": "item 11 「보고 싶다」 round 2 · 0.88x · 1.20s",
+   "item": 11,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "보고 싶다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 140.052,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 11,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 142.852,
+   "dur": 1.06,
+   "note": "item 11 「보고 싶다」 round 3 · 1.00x · 1.06s",
+   "item": 11,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "보고 싶다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 143.912,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 11,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 147.112,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 148.312,
+   "dur": 0.15,
+   "note": "bell before item 12",
+   "item": 12
+  },
+  {
+   "kind": "speech",
+   "start": 148.462,
+   "dur": 0.944,
+   "note": "item 12 「연락해」 round 1 · 0.78x · 0.94s",
+   "item": 12,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "연락해"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 149.405,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 12,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 152.205,
+   "dur": 0.842,
+   "note": "item 12 「연락해」 round 2 · 0.88x · 0.84s",
+   "item": 12,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "연락해"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 153.047,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 12,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 155.847,
+   "dur": 0.751,
+   "note": "item 12 「연락해」 round 3 · 1.00x · 0.75s",
+   "item": 12,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "연락해"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 156.598,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 12,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 159.798,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 160.998,
+   "dur": 0.15,
+   "note": "bell before item 13",
+   "item": 13
+  },
+  {
+   "kind": "speech",
+   "start": 161.148,
+   "dur": 1.159,
+   "note": "item 13 「밥 한번 먹자」 round 1 · 0.78x · 1.16s",
+   "item": 13,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "밥 한번 먹자"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 162.307,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 13,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 165.107,
+   "dur": 1.027,
+   "note": "item 13 「밥 한번 먹자」 round 2 · 0.88x · 1.03s",
+   "item": 13,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "밥 한번 먹자"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 166.134,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 13,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 168.934,
+   "dur": 0.92,
+   "note": "item 13 「밥 한번 먹자」 round 3 · 1.00x · 0.92s",
+   "item": 13,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "밥 한번 먹자"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 169.854,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 13,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 173.054,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 174.254,
+   "dur": 0.15,
+   "note": "bell before item 14",
+   "item": 14
+  },
+  {
+   "kind": "speech",
+   "start": 174.404,
+   "dur": 1.273,
+   "note": "item 14 「커피 한잔 할래?」 round 1 · 0.78x · 1.27s",
+   "item": 14,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "커피 한잔 할래?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 175.677,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 14,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 178.477,
+   "dur": 1.131,
+   "note": "item 14 「커피 한잔 할래?」 round 2 · 0.88x · 1.13s",
+   "item": 14,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "커피 한잔 할래?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 179.608,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 14,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 182.408,
+   "dur": 1.01,
+   "note": "item 14 「커피 한잔 할래?」 round 3 · 1.00x · 1.01s",
+   "item": 14,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "커피 한잔 할래?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 183.418,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 14,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 186.618,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 187.818,
+   "dur": 0.15,
+   "note": "bell before item 15",
+   "item": 15
+  },
+  {
+   "kind": "speech",
+   "start": 187.968,
+   "dur": 1.355,
+   "note": "item 15 「어디까지 갔어?」 round 1 · 0.78x · 1.35s",
+   "item": 15,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "어디까지 갔어?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 189.323,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 15,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 192.123,
+   "dur": 1.199,
+   "note": "item 15 「어디까지 갔어?」 round 2 · 0.88x · 1.20s",
+   "item": 15,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "어디까지 갔어?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 193.321,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 15,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 196.121,
+   "dur": 1.07,
+   "note": "item 15 「어디까지 갔어?」 round 3 · 1.00x · 1.07s",
+   "item": 15,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "어디까지 갔어?"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 197.191,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 15,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "tail",
+   "start": 200.391,
+   "dur": 0.6,
+   "note": "track end"
+  }
+ ]
+}

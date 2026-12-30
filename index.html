@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#571E29">
 <title>K-Drama &amp; Variety Real Korean · Audio Companion</title>
-<meta name="description" content="Free audio companion for K-Drama & Variety Real Korean (Book 01). Scan, tap, listen — standard Korean pronunciation, three speeds, shadowing gaps. No app, no sign-up, no ads.">
+<meta name="description" content="Free audio companion for K-Drama & Variety Real Korean (Book 01). 11 tracks: 10 chapters + bonus slang. Standard Korean pronunciation, three speeds, shadowing gaps. No app, no sign-up, no ads.">
 <!--
-  Book 01 · QR Audio Companion — prototype build (2026)
+  Book 01 · QR Audio Companion — full edition (2026)
   Live site: https://kimsh030919-bit.github.io/kdrama-korean-audio/
   Routes: #top (hub) · #ch01 … #ch10 · #slang
-  This prototype ships Ch.01's sample track (expressions 01–03 of 15).
+  11 tracks · 150 expressions + 8 group-chat shorthands
+  Voice: ko-kr-assistant-3 (narrator) · Aoede (English intro)
+  Each expression: 0.78× → 0.88× → 1.00× with shadowing gaps 2.8 s / 2.8 s / 3.2 s+
   Everything is self-contained: no external fonts, scripts, trackers or ads.
 -->
 <style>
@@ -46,8 +48,17 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 .card{background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:16px; box-shadow:0 1px 0 rgba(37,35,31,.03)}
 .card-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px}
 .card-h h3{font-family:var(--serif); font-size:18.5px; font-weight:700; letter-spacing:-.01em}
-.card-h span{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--faint)}
+.card-h span{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--faint); white-space:nowrap}
 .eyebrow{font-size:10px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:var(--burgundy)}
+
+/* ───────── track strip ───────── */
+.trackstrip{display:flex; gap:6px; overflow-x:auto; padding:2px 2px 10px; margin:-2px -2px 6px; scrollbar-width:none}
+.trackstrip::-webkit-scrollbar{display:none}
+.tchip{flex:none; min-width:44px; text-align:center; text-decoration:none; color:var(--ink-2); background:var(--paper); border:1px solid var(--rule); border-radius:10px; padding:6px 8px 5px; font-family:var(--serif); font-weight:700; font-size:14px; line-height:1.05}
+.tchip small{display:block; font-family:var(--sans); font-size:8.5px; font-weight:600; color:var(--faint); margin-top:2px; letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.tchip.on{background:var(--burgundy); border-color:var(--burgundy); color:#FFF8EC}
+.tchip.on small{color:#F1D9CE}
+.tchip.bonus{font-size:12px}
 
 /* ───────── player card ───────── */
 .player{padding:16px 16px 14px}
@@ -85,21 +96,24 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 .ctl.play{width:64px; height:64px; background:var(--burgundy); border-color:var(--burgundy); color:#FFF8EC; box-shadow:0 6px 16px rgba(123,46,59,.32)}
 .ctl.play svg{width:24px; height:24px; margin-left:2px}
 .ctl.play.paused-state svg{margin-left:3px}
+.skipbtn{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:5px 9px; font-size:10.5px; font-weight:700; color:var(--ink-2); cursor:pointer; font-family:var(--sans); white-space:nowrap}
+.skipbtn:disabled{opacity:.35; cursor:default}
 
 .speed{display:flex; align-items:center; gap:10px; border-top:1px dashed var(--rule); padding-top:12px}
 .slabel{font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--faint); flex:none}
 .speed-btns{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:1}
 .speed-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:8px 0; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; font-family:var(--sans)}
 .speed-btns button.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.repeat{display:flex; align-items:center; gap:10px; margin-top:9px}
+.repeat-btns{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; flex:1}
+.repeat-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:7px 0; font-size:11.5px; font-weight:700; color:var(--ink-2); cursor:pointer; font-family:var(--sans)}
+.repeat-btns button.on{background:var(--teal); border-color:var(--teal); color:#FFF8EC}
 .speed-hint{font-size:11px; line-height:1.4; color:var(--muted); margin-top:9px}
 .speed-hint b{color:var(--burgundy)}
 
-.soon-box{background:var(--paper); border:1px dashed var(--rule); border-radius:12px; padding:14px; text-align:center; margin-top:12px}
-.soon-t{font-family:var(--serif); font-weight:700; font-size:17px; color:var(--burgundy)}
-.soon-box p{font-size:12.5px; color:var(--ink-2); margin:5px 0 11px; line-height:1.5}
-.btn-go{display:inline-block; background:var(--burgundy); color:#FFF8EC; text-decoration:none; font-weight:700; font-size:12.5px; padding:9px 16px; border-radius:99px}
-
 /* ───────── cue list ───────── */
+.cuenote{font-size:10.5px; line-height:1.45; color:var(--muted); margin:-4px 0 8px}
+.cuenote b{color:var(--ink-2); font-weight:700}
 .cue-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--rule-2)}
 .cue-row:first-child{border-top:0; padding-top:2px}
 .cue-n{font-family:var(--serif); font-weight:700; color:var(--coral); font-size:15px; min-width:20px}
@@ -107,11 +121,13 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 .cue-k{font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.15}
 .cue-k small{font-size:10.5px; color:var(--faint); font-weight:600; margin-left:5px; letter-spacing:.02em}
 .cue-e{font-size:11px; color:var(--muted); line-height:1.25; margin-top:1px}
-.cue-chips{display:flex; gap:4px; flex:none}
+.cue-ex{font-size:11px; color:var(--teal); line-height:1.3; margin-top:2px; font-weight:600}
+.cue-chips{display:flex; gap:4px; flex:none; flex-wrap:wrap; justify-content:flex-end; max-width:158px}
 .chip{border:1px solid var(--rule); background:var(--paper); border-radius:8px; padding:5px 5px 4px; font-size:10px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; line-height:1.1; text-align:center; min-width:42px; font-family:var(--sans)}
 .chip i{display:block; font-style:normal; font-size:8.5px; color:var(--faint); font-weight:600; margin-top:1px}
 .chip.act{background:var(--teal-bg); border-color:var(--teal); color:var(--teal)}
 .chip.act i{color:var(--teal)}
+.chip.ex{min-width:58px}
 .intro-link{border:0; background:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; padding:0; margin-bottom:6px; text-decoration:underline; text-underline-offset:2px; font-family:var(--sans)}
 
 /* ───────── chapters ───────── */
@@ -123,7 +139,7 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 .chap .cmid{flex:1; min-width:0}
 .chap .ct{font-family:var(--serif); font-weight:700; font-size:15px; line-height:1.15; letter-spacing:-.01em}
 .chap .ckr{font-size:11px; color:var(--muted)}
-.chap .cst{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; color:var(--faint); white-space:nowrap}
+.chap .cst{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; color:var(--faint); white-space:nowrap; font-variant-numeric:tabular-nums}
 .chap.ready .cst{color:var(--teal); background:var(--teal-bg); padding:3px 7px; border-radius:99px}
 .chap.on{background:var(--paper-2); box-shadow:inset 3px 0 0 var(--burgundy)}
 .chap.on .ct{color:var(--burgundy)}
@@ -142,22 +158,9 @@ main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
 .tip-box li{font-size:12px; color:var(--ink-2); line-height:1.48; padding:2.5px 0 2.5px 13px; position:relative}
 .tip-box li::before{content:"→"; position:absolute; left:0; color:var(--coral); font-weight:700}
 .tip-box kbd{font-family:var(--sans); font-weight:700; background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:0 4px; font-size:11px; color:var(--ink)}
-.proto-note{margin-top:10px; font-size:11px; line-height:1.5; color:var(--muted); background:var(--paper); border:1px dashed var(--rule); border-radius:10px; padding:9px 11px}
-.proto-note b{color:var(--ink-2)}
-.proto-note i{font-style:normal; font-weight:600; color:var(--ink-2)}
-.cuenote{font-size:10.5px; line-height:1.45; color:var(--muted); margin:-4px 0 8px}
-.cuenote b{color:var(--ink-2); font-weight:700}
-
-/* ───────── voice test ───────── */
-.vrow{display:flex; align-items:center; gap:10px; padding:8px 0}
-.vrow + .vrow{border-top:1px solid var(--rule-2)}
-.vplay{flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--rule); background:var(--paper); color:var(--burgundy); cursor:pointer; font-size:12px; display:flex; align-items:center; justify-content:center; font-family:var(--sans)}
-.vplay.playing{background:var(--burgundy); color:#FFF8EC; border-color:var(--burgundy)}
-.vmeta{flex:1; min-width:0}
-.vmeta b{font-size:12.5px; display:block; line-height:1.25}
-.vmeta span{font-size:10.5px; color:var(--muted); display:block; line-height:1.3}
-.vdur{font-size:10.5px; color:var(--faint); font-variant-numeric:tabular-nums}
-.vnote{font-size:11px; color:var(--muted); margin-bottom:4px; line-height:1.4}
+.qr-note{margin-top:10px; font-size:11.5px; line-height:1.5; color:var(--muted); background:var(--paper); border:1px dashed var(--rule); border-radius:10px; padding:9px 11px}
+.qr-note b{color:var(--ink-2)}
+.qr-note code{font-family:var(--sans); font-weight:700; font-size:11px; color:var(--burgundy)}
 
 footer{padding:8px 18px 26px; text-align:center; font-size:10.5px; color:var(--faint); line-height:1.6}
 footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
@@ -170,20 +173,22 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
   <header class="hero">
     <div class="hero-top">
       <span>The Real Korean Series · Book 01</span>
-      <span class="badge">FREE AUDIO</span>
+      <span class="badge">11 TRACKS · FREE AUDIO</span>
     </div>
     <h1>K-Drama &amp; Variety<br>Real Korean</h1>
-    <p class="sub">Scan · tap · listen. Standard Korean pronunciation, three speeds, and a silent gap after every line — your turn to speak.</p>
+    <p class="sub">Scan · tap · listen. 150 expressions + 8 group-chat shorthands, read in standard Korean at three speeds — with a silent gap after every line, your turn to speak.</p>
     <div class="lang"><span>No app</span><span>No sign-up</span><span>No ads</span><span>Works on any phone</span></div>
   </header>
 
   <main>
     <!-- ───── PLAYER ───── -->
     <section class="card player" id="playerCard" aria-label="Audio player">
+      <nav class="trackstrip" id="trackStrip" aria-label="Choose a track"></nav>
+
       <div class="now-head">
         <div class="bignum" id="pNum">01</div>
         <div class="now-meta">
-          <div class="eyebrow" id="pEyebrow">Chapter 01 · Sample track</div>
+          <div class="eyebrow" id="pEyebrow">Chapter 01 · Track 1 of 11</div>
           <h2 id="pTitle">Reactions &amp; Everyday Real Talk</h2>
           <div class="kr" id="pKr">반응 · 실전 리얼 토크</div>
         </div>
@@ -207,11 +212,11 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
       <div id="live">
         <div class="nowline"><span class="dot"></span><span id="nowLine">Ready — press play</span></div>
 
-        <div class="scrub" id="scrub" role="slider" aria-label="Seek in track" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0" tabindex="0">
+        <div class="scrub" id="scrub" role="slider" aria-label="Seek in track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
           <div class="scrub-fill" id="scrubFill"></div>
           <div class="scrub-knob" id="scrubKnob"></div>
         </div>
-        <div class="times"><span id="tCur">0:00</span><span id="tDur">0:42</span></div>
+        <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
 
         <div class="controls">
           <button class="ctl small" id="b5" type="button" aria-label="Back 5 seconds">−5<span>s</span></button>
@@ -231,36 +236,37 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
             <button type="button" data-rate="1.15">1.15×</button>
           </div>
         </div>
-        <p class="speed-hint">Slower speeds stretch the voice <i>and</i> every practice gap — <b>0.75×</b> is your day-one setting.</p>
-      </div>
-
-      <div id="soon" hidden>
-        <div class="soon-box">
-          <div class="soon-t">Full track coming soon</div>
-          <p>This prototype carries the Chapter 01 sample track (expressions 01–03 of 15). All ten chapters and the bonus group-chat slang track will go live right here in the full edition.</p>
-          <a class="btn-go" href="#ch01">Listen to the Chapter 01 sample</a>
+        <div class="repeat">
+          <span class="slabel">Repeat</span>
+          <div class="repeat-btns" id="repeatBtns" role="group" aria-label="Repeat mode">
+            <button type="button" data-mode="off" class="on">Off</button>
+            <button type="button" data-mode="one">This track</button>
+            <button type="button" data-mode="all">All 11</button>
+          </div>
         </div>
+        <p class="speed-hint">Slower speeds stretch the voice <i>and</i> every practice gap — <b>0.75×</b> is your day-one setting. <b>Repeat: This track</b> loops one chapter; <b>All 11</b> plays the whole book.</p>
       </div>
+      <div id="loading" hidden><div class="nowline"><span class="dot"></span><span>Loading track…</span></div></div>
     </section>
 
     <!-- ───── ON THIS TRACK ───── -->
     <section class="card" id="cueCard" aria-label="Track contents">
       <div class="card-h"><h3>On this track</h3><span>tap a time to jump</span></div>
-      <p class="cuenote">Prototype sample: <b>0.80× / 0.90× / 1.00×</b> · gaps 2.5 s / 2.5 s / 3.0 s. Full edition: <b>0.78× / 0.88× / 1.00×</b> · gaps 2.8 s / 2.8 s / 3.2 s+.</p>
+      <p class="cuenote" id="cueNote"><b>0.78× / 0.88× / 1.00×</b> · gaps 2.8 s / 2.8 s / 3.2 s+ · 15 expressions</p>
       <button class="intro-link" id="introLink" type="button">↺ Intro · 0:00</button>
       <div id="cueRows"></div>
     </section>
 
     <!-- ───── CHAPTERS ───── -->
     <section class="card" aria-label="Chapters">
-      <div class="card-h"><h3>Chapters</h3><span>10 chapters + bonus</span></div>
+      <div class="card-h"><h3>Tracks</h3><span>10 chapters + bonus</span></div>
       <nav class="chap-list" id="chapList"></nav>
     </section>
 
     <!-- ───── HOW TO USE ───── -->
     <section class="card guide" id="guideCard" aria-label="How to use this audio">
       <div class="card-h"><h3>How to Use This Audio</h3><span>read once</span></div>
-      <p class="g-lede">Every chapter has its own audio track. Open this page from the QR code at the start of the chapter — or pick a chapter above — and press play. The narrator reads each expression three times: <b>slow (0.78×)</b>, <b>medium (0.88×)</b>, then <b>natural (1.00×)</b>. After every reading the voice stops and leaves a silent gap — at least <b>2.8 s</b> after the slow and medium rounds and <b>3.2 s</b> after the natural round (longer lines get a longer gap). That gap is your turn.</p>
+      <p class="g-lede">Every chapter of the book has its own track, and the bonus track holds all eight group-chat shorthands. Open this page from the QR code at the start of the chapter — or pick a track above — and press play. The narrator reads each expression three times: <b>slow (0.78×)</b>, <b>medium (0.88×)</b>, then <b>natural (1.00×)</b>. After every reading the voice stops and leaves a silent gap — at least <b>2.8 s</b> after the slow and medium rounds and <b>3.2 s</b> after the natural round (longer lines get a longer gap). That gap is your turn.</p>
 
       <ol class="g-steps">
         <li><span class="gn">1</span><div class="gt"><b>LISTEN.</b> Keep your finger on the expression in this book while the narrator says it. Follow the Hangul with your eyes — don't read the romanization yet.</div></li>
@@ -276,36 +282,16 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
           <li>Missed a line? Tap <kbd>−5s</kbd>, or tap its time under <b>On this track</b>.</li>
           <li>No need to look at the screen: one chapter is only about three and a half minutes. Listen on the bus and repeat under your breath — then write by hand at your desk.</li>
           <li>Do one page a day (three expressions). A chapter takes a week; the whole book takes ten.</li>
+          <li>On the bonus track, each shorthand is read three times too, followed by the example line from page 87 of the book — say it with the narrator.</li>
         </ul>
       </div>
-      <p class="proto-note"><b>Prototype note.</b> The Chapter 01 sample above was recorded before the final settings were fixed, with the calm woman voice (<i>ko-kr-storyteller-9</i>): it plays 0.80× / 0.90× / 1.00× with 2.5 s / 2.5 s / 3.0 s gaps. The full edition — all ten chapters and the bonus slang track — is confirmed with the bright woman voice (<i>ko-kr-assistant-3</i>) at 0.78× / 0.88× / 1.00× and gaps of at least 2.8 s / 2.8 s / 3.2 s.</p>
-    </section>
-
-    <!-- ───── VOICE TEST ───── -->
-    <section class="card" aria-label="Narrator voice test">
-      <div class="card-h"><h3>Narrator voice test</h3><span>same line · 3 voices</span></div>
-      <p class="vnote">One take each of <b>대박</b> (dae-bak, “No way!”) at natural speed. The narrator for the full edition is confirmed as the <b>bright woman</b> (middle row). The prototype Ch.01 sample above was recorded earlier with the calm woman voice — the final tracks will use the bright woman.</p>
-      <div class="vrow" data-src="audio/voice_compare_woman_calm.mp3" data-dur="0.6">
-        <button class="vplay" type="button" aria-label="Play calm woman voice sample">▶</button>
-        <div class="vmeta"><b>Calm woman</b><span>ko-kr-storyteller-9 · teacher tone — prototype sample voice</span></div>
-        <span class="vdur">0:01</span>
-      </div>
-      <div class="vrow" data-src="audio/voice_compare_woman_bright.mp3" data-dur="0.5">
-        <button class="vplay" type="button" aria-label="Play bright woman voice sample">▶</button>
-        <div class="vmeta"><b>Bright woman · confirmed narrator</b><span>ko-kr-assistant-3 · light, crisp and clear — voice of the full edition</span></div>
-        <span class="vdur">0:01</span>
-      </div>
-      <div class="vrow" data-src="audio/voice_compare_man_warm.mp3" data-dur="0.6">
-        <button class="vplay" type="button" aria-label="Play warm man voice sample">▶</button>
-        <div class="vmeta"><b>Warm man</b><span>ko-kr-assistant-5 · low and friendly</span></div>
-        <span class="vdur">0:01</span>
-      </div>
+      <p class="qr-note"><b>QR scratched or blurred?</b> Type this address into any phone browser exactly as printed: <code>kimsh030919-bit.github.io/kdrama-korean-audio/</code> — add <code>#ch01</code> … <code>#ch10</code> or <code>#slang</code> to jump straight to a track.</p>
     </section>
   </main>
 
   <footer>
     <b>The Real Korean Series · Book 01</b><br>
-    K-Drama &amp; Variety Real Korean — Audio Companion · prototype build<br>
+    K-Drama &amp; Variety Real Korean — Audio Companion · 11 tracks · 150 expressions + 8 shorthands<br>
     Free forever · no app, no sign-up, no ads
   </footer>
 </div>
@@ -315,138 +301,2836 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
 <script>
 (function(){
   "use strict";
-  const CHAPTERS = [
-    {slug:"ch01", num:"01", title:"Reactions & Everyday Real Talk", kr:"반응 · 실전 리얼 토크", ready:true},
-    {slug:"ch02", num:"02", title:"Teasing & Banter", kr:"놀리기 · 받아치기"},
-    {slug:"ch03", num:"03", title:"Empathy & Comfort", kr:"공감 · 위로"},
-    {slug:"ch04", num:"04", title:"Dating & Flirting", kr:"썸 · 연애"},
-    {slug:"ch05", num:"05", title:"Food & Hangouts", kr:"먹방 · 약속"},
-    {slug:"ch06", num:"06", title:"Tired & Stressed", kr:"지침 · 스트레스"},
-    {slug:"ch07", num:"07", title:"Honesty & Secrets", kr:"솔직 · 비밀"},
-    {slug:"ch08", num:"08", title:"Money & Work Life", kr:"돈 · 회사 생활"},
-    {slug:"ch09", num:"09", title:"Friends & Group Chat", kr:"친구 · 단톡방"},
-    {slug:"ch10", num:"10", title:"Variety Show Classics", kr:"예능 레전드 리액션"},
-    {slug:"slang", num:"★", title:"Bonus · The Group-Chat Survival Kit", kr:"단톡방 줄임말 8종"}
-  ];
-  const SAMPLE = {
-    src:"audio/sample_ch01_3expr_3rep_shadowing.mp3",
-    dur:42.35,
-    eyebrow:"Chapter 01 · Sample track",
-    note:"sample · expressions 01–03 of 15"
-  };
-  // Ch.01 sample · cue points (seconds) from cue_sheet_ch01_sample.json
-  const EXPRS = [
-    {ko:"대박", ro:"dae-bak", en:"No way! / Awesome! / That’s insane!",
-     times:[8.96,12.15,15.27], gaps:[9.65,12.77], write:15.84},
-    {ko:"진짜?", ro:"jin-jja?", en:"Really? / For real? / Seriously?",
-     times:[20.19,23.44,26.60], gaps:[20.94,24.10], write:27.21},
-    {ko:"미쳤다", ro:"mi-chyeot-da", en:"That’s insane! / This is crazy good!",
-     times:[31.56,35.09,38.51], gaps:[32.59,36.01], write:39.35}
-  ];
-  const ROUNDS = ["0.80× slow","0.90× medium","1.00× natural"];
+  var TRACKS = [
+ {
+  "slug": "ch01",
+  "anchor": "#ch01",
+  "num": "01",
+  "kind": "chapter",
+  "title": "Reactions & Everyday Real Talk",
+  "kr": "반응 · 실전 리얼 토크",
+  "file": "audio/ch01.mp3",
+  "seconds": 198.68,
+  "items": [
+   {
+    "i": 1,
+    "ko": "대박",
+    "ro": "dae-bak",
+    "en": "No way!",
+    "t": [
+     7.34,
+     10.692,
+     13.984
+    ],
+    "gap": [
+     7.892,
+     11.184
+    ],
+    "write": 14.434
+   },
+   {
+    "i": 2,
+    "ko": "진짜?",
+    "ro": "jin-jja?",
+    "en": "Really?",
+    "t": [
+     18.984,
+     22.605,
+     26.138
+    ],
+    "gap": [
+     19.805,
+     23.338
+    ],
+    "write": 26.798
+   },
+   {
+    "i": 3,
+    "ko": "미쳤다",
+    "ro": "mi-chyeot-da",
+    "en": "That's insane!",
+    "t": [
+     31.348,
+     35.684,
+     39.837
+    ],
+    "gap": [
+     32.884,
+     37.037
+    ],
+    "write": 41.045
+   },
+   {
+    "i": 4,
+    "ko": "헐",
+    "ro": "heol",
+    "en": "Whoa.",
+    "t": [
+     45.595,
+     49.122,
+     52.572
+    ],
+    "gap": [
+     46.322,
+     49.772
+    ],
+    "write": 53.152
+   },
+   {
+    "i": 5,
+    "ko": "세상에",
+    "ro": "se-sang-e",
+    "en": "Oh my goodness!",
+    "t": [
+     57.702,
+     62.553,
+     67.104
+    ],
+    "gap": [
+     59.683,
+     64.304
+    ],
+    "write": 68.664
+   },
+   {
+    "i": 6,
+    "ko": "그쵸?",
+    "ro": "geu-chyo?",
+    "en": "Right?",
+    "t": [
+     73.214,
+     76.622,
+     79.955
+    ],
+    "gap": [
+     73.822,
+     77.155
+    ],
+    "write": 80.441
+   },
+   {
+    "i": 7,
+    "ko": "말도 안 돼",
+    "ro": "mal-do an dwae",
+    "en": "No way!",
+    "t": [
+     84.99,
+     89.664,
+     94.126
+    ],
+    "gap": [
+     86.864,
+     91.326
+    ],
+    "write": 95.596
+   },
+   {
+    "i": 8,
+    "ko": "장난해?",
+    "ro": "jang-nan-hae?",
+    "en": "Are you kidding me?",
+    "t": [
+     100.146,
+     103.862,
+     107.47
+    ],
+    "gap": [
+     101.062,
+     104.67
+    ],
+    "write": 108.2
+   },
+   {
+    "i": 9,
+    "ko": "완전",
+    "ro": "wan-jeon",
+    "en": "Totally",
+    "t": [
+     112.75,
+     116.358,
+     119.874
+    ],
+    "gap": [
+     113.558,
+     117.074
+    ],
+    "write": 120.514
+   },
+   {
+    "i": 10,
+    "ko": "뭐야",
+    "ro": "mwo-ya",
+    "en": "What the—?",
+    "t": [
+     125.064,
+     128.451,
+     131.771
+    ],
+    "gap": [
+     125.651,
+     128.971
+    ],
+    "write": 132.241
+   },
+   {
+    "i": 11,
+    "ko": "깜짝이야",
+    "ro": "kkam-jjag-i-ya",
+    "en": "You scared me!",
+    "t": [
+     136.791,
+     140.365,
+     143.855
+    ],
+    "gap": [
+     137.565,
+     141.055
+    ],
+    "write": 144.475
+   },
+   {
+    "i": 12,
+    "ko": "그니까",
+    "ro": "geu-ni-kka",
+    "en": "Exactly!",
+    "t": [
+     149.025,
+     152.781,
+     156.437
+    ],
+    "gap": [
+     149.981,
+     153.637
+    ],
+    "write": 157.201
+   },
+   {
+    "i": 13,
+    "ko": "우와",
+    "ro": "u-wa",
+    "en": "Wow!",
+    "t": [
+     161.751,
+     165.293,
+     168.757
+    ],
+    "gap": [
+     162.493,
+     165.957
+    ],
+    "write": 169.357
+   },
+   {
+    "i": 14,
+    "ko": "어이없어",
+    "ro": "eo-i-eop-seo",
+    "en": "That's ridiculous.",
+    "t": [
+     173.907,
+     177.956,
+     181.873
+    ],
+    "gap": [
+     175.156,
+     179.073
+    ],
+    "write": 182.866
+   },
+   {
+    "i": 15,
+    "ko": "진심",
+    "ro": "jin-sim",
+    "en": "Seriously.",
+    "t": [
+     187.416,
+     190.909,
+     194.325
+    ],
+    "gap": [
+     188.109,
+     191.525
+    ],
+    "write": 194.875
+   }
+  ]
+ },
+ {
+  "slug": "ch02",
+  "anchor": "#ch02",
+  "num": "02",
+  "kind": "chapter",
+  "title": "Teasing & Banter",
+  "kr": "놀리기 · 받아치기",
+  "file": "audio/ch02.mp3",
+  "seconds": 200.42,
+  "items": [
+   {
+    "i": 1,
+    "ko": "너나 잘해",
+    "ro": "neo-na jal-hae",
+    "en": "Look who's talking!",
+    "t": [
+     7.19,
+     11.605,
+     15.829
+    ],
+    "gap": [
+     8.805,
+     13.029
+    ],
+    "write": 17.099
+   },
+   {
+    "i": 2,
+    "ko": "삐졌어?",
+    "ro": "ppi-jjeo-sseo?",
+    "en": "Are you sulking?",
+    "t": [
+     21.649,
+     25.168,
+     28.61
+    ],
+    "gap": [
+     22.368,
+     25.81
+    ],
+    "write": 29.19
+   },
+   {
+    "i": 3,
+    "ko": "어쩌라고",
+    "ro": "eo-jjeo-ra-go",
+    "en": "So what?",
+    "t": [
+     33.74,
+     37.878,
+     41.856
+    ],
+    "gap": [
+     35.078,
+     39.056
+    ],
+    "write": 42.906
+   },
+   {
+    "i": 4,
+    "ko": "얼굴로 먹는다",
+    "ro": "eol-gul-lo meong-neun-da",
+    "en": "You could live off that face.",
+    "t": [
+     47.456,
+     51.616,
+     55.628
+    ],
+    "gap": [
+     48.816,
+     52.828
+    ],
+    "write": 56.708
+   },
+   {
+    "i": 5,
+    "ko": "뒷담화 들었다",
+    "ro": "dwit-dam-hwa deureot-da",
+    "en": "I heard that.",
+    "t": [
+     61.258,
+     65.179,
+     68.974
+    ],
+    "gap": [
+     62.379,
+     66.174
+    ],
+    "write": 69.864
+   },
+   {
+    "i": 6,
+    "ko": "갑분싸",
+    "ro": "gap-bun-ssa",
+    "en": "Well, this got awkward.",
+    "t": [
+     74.414,
+     78.238,
+     81.949
+    ],
+    "gap": [
+     75.438,
+     79.149
+    ],
+    "write": 82.759
+   },
+   {
+    "i": 7,
+    "ko": "티 나",
+    "ro": "ti na",
+    "en": "It's so obvious.",
+    "t": [
+     87.309,
+     90.644,
+     93.919
+    ],
+    "gap": [
+     87.844,
+     91.119
+    ],
+    "write": 94.349
+   },
+   {
+    "i": 8,
+    "ko": "지렸다",
+    "ro": "ji-ryeot-da",
+    "en": "You killed it!",
+    "t": [
+     98.899,
+     103.104,
+     107.152
+    ],
+    "gap": [
+     100.304,
+     104.352
+    ],
+    "write": 108.266
+   },
+   {
+    "i": 9,
+    "ko": "오지다",
+    "ro": "o-ji-da",
+    "en": "Freaking…",
+    "t": [
+     112.816,
+     116.548,
+     120.179
+    ],
+    "gap": [
+     113.748,
+     117.379
+    ],
+    "write": 120.919
+   },
+   {
+    "i": 10,
+    "ko": "재수 없어",
+    "ro": "jae-su eop-seo",
+    "en": "What a pain.",
+    "t": [
+     125.469,
+     129.624,
+     133.62
+    ],
+    "gap": [
+     126.824,
+     130.82
+    ],
+    "write": 134.69
+   },
+   {
+    "i": 11,
+    "ko": "관종",
+    "ro": "gwan-jong",
+    "en": "Attention seeker.",
+    "t": [
+     139.24,
+     142.762,
+     146.205
+    ],
+    "gap": [
+     139.962,
+     143.405
+    ],
+    "write": 146.775
+   },
+   {
+    "i": 12,
+    "ko": "쫄?",
+    "ro": "jjol?",
+    "en": "Scared?",
+    "t": [
+     151.325,
+     154.441,
+     157.519
+    ],
+    "gap": [
+     151.641,
+     154.719
+    ],
+    "write": 157.779
+   },
+   {
+    "i": 13,
+    "ko": "1도 없어",
+    "ro": "il-do eop-seo",
+    "en": "Not even a little.",
+    "t": [
+     162.329,
+     166.274,
+     170.095
+    ],
+    "gap": [
+     163.474,
+     167.295
+    ],
+    "write": 171.005
+   },
+   {
+    "i": 14,
+    "ko": "바보 아니야?",
+    "ro": "ba-bo a-ni-ya?",
+    "en": "Silly!",
+    "t": [
+     175.555,
+     179.526,
+     183.365
+    ],
+    "gap": [
+     176.726,
+     180.565
+    ],
+    "write": 184.295
+   },
+   {
+    "i": 15,
+    "ko": "잘난 척",
+    "ro": "jal-nan cheok",
+    "en": "Show-off act.",
+    "t": [
+     188.845,
+     192.453,
+     195.972
+    ],
+    "gap": [
+     189.653,
+     193.172
+    ],
+    "write": 196.622
+   }
+  ]
+ },
+ {
+  "slug": "ch03",
+  "anchor": "#ch03",
+  "num": "03",
+  "kind": "chapter",
+  "title": "Empathy & Comfort",
+  "kr": "공감 · 위로",
+  "file": "audio/ch03.mp3",
+  "seconds": 203.78,
+  "items": [
+   {
+    "i": 1,
+    "ko": "수고했어",
+    "ro": "su-go-hae-sseo",
+    "en": "Good work today.",
+    "t": [
+     6.97,
+     10.821,
+     14.552
+    ],
+    "gap": [
+     8.021,
+     11.752
+    ],
+    "write": 15.385
+   },
+   {
+    "i": 2,
+    "ko": "괜찮아",
+    "ro": "gwaen-chan-a",
+    "en": "It's okay.",
+    "t": [
+     19.935,
+     23.473,
+     26.933
+    ],
+    "gap": [
+     20.673,
+     24.133
+    ],
+    "write": 27.523
+   },
+   {
+    "i": 3,
+    "ko": "그럴 수 있어",
+    "ro": "geu-reol su i-sseo",
+    "en": "These things happen.",
+    "t": [
+     32.073,
+     35.972,
+     39.751
+    ],
+    "gap": [
+     33.172,
+     36.951
+    ],
+    "write": 40.621
+   },
+   {
+    "i": 4,
+    "ko": "힘내",
+    "ro": "him-nae",
+    "en": "Cheer up!",
+    "t": [
+     45.171,
+     49.01,
+     52.741
+    ],
+    "gap": [
+     46.21,
+     49.941
+    ],
+    "write": 53.571
+   },
+   {
+    "i": 5,
+    "ko": "고생했어",
+    "ro": "go-saeng-hae-sseo",
+    "en": "That was rough — thank you.",
+    "t": [
+     58.121,
+     62.288,
+     66.298
+    ],
+    "gap": [
+     59.488,
+     63.498
+    ],
+    "write": 67.378
+   },
+   {
+    "i": 6,
+    "ko": "잘했어",
+    "ro": "jal-hae-sseo",
+    "en": "You did great.",
+    "t": [
+     71.928,
+     75.709,
+     79.382
+    ],
+    "gap": [
+     72.909,
+     76.582
+    ],
+    "write": 80.162
+   },
+   {
+    "i": 7,
+    "ko": "별거 아니야",
+    "ro": "byeol-geo a-ni-ya",
+    "en": "It's nothing.",
+    "t": [
+     84.712,
+     89.173,
+     93.443
+    ],
+    "gap": [
+     86.373,
+     90.643
+    ],
+    "write": 94.743
+   },
+   {
+    "i": 8,
+    "ko": "속상해",
+    "ro": "sok-sang-hae",
+    "en": "I'm so upset.",
+    "t": [
+     99.293,
+     103.067,
+     106.731
+    ],
+    "gap": [
+     100.267,
+     103.931
+    ],
+    "write": 107.501
+   },
+   {
+    "i": 9,
+    "ko": "마음 편히 먹어",
+    "ro": "ma-eum pyeon-hi meo-geo",
+    "en": "Don't stress it.",
+    "t": [
+     112.051,
+     116.399,
+     120.567
+    ],
+    "gap": [
+     113.599,
+     117.767
+    ],
+    "write": 121.787
+   },
+   {
+    "i": 10,
+    "ko": "내가 있잖아",
+    "ro": "nae-ga it-jan-a",
+    "en": "You've got me.",
+    "t": [
+     126.337,
+     130.708,
+     134.901
+    ],
+    "gap": [
+     127.908,
+     132.101
+    ],
+    "write": 136.141
+   },
+   {
+    "i": 11,
+    "ko": "울지 마",
+    "ro": "ul-ji ma",
+    "en": "Don't cry.",
+    "t": [
+     140.691,
+     144.853,
+     148.861
+    ],
+    "gap": [
+     142.053,
+     146.061
+    ],
+    "write": 149.941
+   },
+   {
+    "i": 12,
+    "ko": "푹 자",
+    "ro": "puk ja",
+    "en": "Get some good sleep.",
+    "t": [
+     154.491,
+     158.255,
+     161.914
+    ],
+    "gap": [
+     155.455,
+     159.114
+    ],
+    "write": 162.684
+   },
+   {
+    "i": 13,
+    "ko": "밥은 먹었어?",
+    "ro": "bap-eun meo-geo-sseo?",
+    "en": "Have you eaten?",
+    "t": [
+     167.234,
+     171.062,
+     174.767
+    ],
+    "gap": [
+     168.262,
+     171.967
+    ],
+    "write": 175.577
+   },
+   {
+    "i": 14,
+    "ko": "언제든 말해",
+    "ro": "eon-je-deun mal-hae",
+    "en": "Tell me anytime.",
+    "t": [
+     180.127,
+     183.872,
+     187.505
+    ],
+    "gap": [
+     181.072,
+     184.705
+    ],
+    "write": 188.255
+   },
+   {
+    "i": 15,
+    "ko": "응원해",
+    "ro": "eung-won-hae",
+    "en": "I'm rooting for you.",
+    "t": [
+     192.805,
+     196.193,
+     199.506
+    ],
+    "gap": [
+     193.393,
+     196.706
+    ],
+    "write": 199.976
+   }
+  ]
+ },
+ {
+  "slug": "ch04",
+  "anchor": "#ch04",
+  "num": "04",
+  "kind": "chapter",
+  "title": "Dating & Flirting",
+  "kr": "썸 · 연애",
+  "file": "audio/ch04.mp3",
+  "seconds": 200.99,
+  "items": [
+   {
+    "i": 1,
+    "ko": "설렌다",
+    "ro": "seol-len-da",
+    "en": "I've got butterflies.",
+    "t": [
+     6.49,
+     10.311,
+     14.014
+    ],
+    "gap": [
+     7.511,
+     11.214
+    ],
+    "write": 14.824
+   },
+   {
+    "i": 2,
+    "ko": "심쿵",
+    "ro": "sim-kung",
+    "en": "My heart skipped.",
+    "t": [
+     19.374,
+     23.087,
+     26.698
+    ],
+    "gap": [
+     20.287,
+     23.898
+    ],
+    "write": 27.418
+   },
+   {
+    "i": 3,
+    "ko": "썸",
+    "ro": "sseom",
+    "en": "More than friends, less than dating.",
+    "t": [
+     31.968,
+     35.429,
+     38.822
+    ],
+    "gap": [
+     32.629,
+     36.022
+    ],
+    "write": 39.352
+   },
+   {
+    "i": 4,
+    "ko": "밀당?",
+    "ro": "mil-dang?",
+    "en": "Playing hard to get.",
+    "t": [
+     43.902,
+     47.234,
+     50.508
+    ],
+    "gap": [
+     44.434,
+     47.708
+    ],
+    "write": 50.938
+   },
+   {
+    "i": 5,
+    "ko": "어장관리",
+    "ro": "eo-jang-gwan-ri",
+    "en": "Keeping someone on the hook.",
+    "t": [
+     55.488,
+     59.194,
+     62.803
+    ],
+    "gap": [
+     56.394,
+     60.003
+    ],
+    "write": 63.533
+   },
+   {
+    "i": 6,
+    "ko": "애교",
+    "ro": "ae-gyo",
+    "en": "Acting cute.",
+    "t": [
+     68.083,
+     71.362,
+     74.585
+    ],
+    "gap": [
+     68.562,
+     71.785
+    ],
+    "write": 74.975
+   },
+   {
+    "i": 7,
+    "ko": "귀여워",
+    "ro": "gwi-yeo-wo",
+    "en": "So cute!",
+    "t": [
+     79.525,
+     83.602,
+     87.54
+    ],
+    "gap": [
+     80.802,
+     84.74
+    ],
+    "write": 88.554
+   },
+   {
+    "i": 8,
+    "ko": "직진",
+    "ro": "jik-jin",
+    "en": "Make your move.",
+    "t": [
+     93.103,
+     96.608,
+     100.031
+    ],
+    "gap": [
+     93.808,
+     97.231
+    ],
+    "write": 100.592
+   },
+   {
+    "i": 9,
+    "ko": "마음에 들어",
+    "ro": "ma-eum-e deul-eo",
+    "en": "I like it.",
+    "t": [
+     105.142,
+     108.783,
+     112.329
+    ],
+    "gap": [
+     105.983,
+     109.529
+    ],
+    "write": 112.999
+   },
+   {
+    "i": 10,
+    "ko": "너 좋아해",
+    "ro": "neo jo-a-hae",
+    "en": "I like you.",
+    "t": [
+     117.549,
+     123.279,
+     128.328
+    ],
+    "gap": [
+     119.889,
+     125.338
+    ],
+    "write": 130.158
+   },
+   {
+    "i": 11,
+    "ko": "보고 싶다",
+    "ro": "bo-go sip-da",
+    "en": "I miss you.",
+    "t": [
+     134.708,
+     138.855,
+     142.852
+    ],
+    "gap": [
+     136.055,
+     140.052
+    ],
+    "write": 143.912
+   },
+   {
+    "i": 12,
+    "ko": "연락해",
+    "ro": "yeol-lak-hae",
+    "en": "Text me.",
+    "t": [
+     148.462,
+     152.205,
+     155.847
+    ],
+    "gap": [
+     149.405,
+     153.047
+    ],
+    "write": 156.598
+   },
+   {
+    "i": 13,
+    "ko": "밥 한번 먹자",
+    "ro": "bap hanbeon meok-ja",
+    "en": "Let's grab a meal sometime.",
+    "t": [
+     161.148,
+     165.107,
+     168.934
+    ],
+    "gap": [
+     162.307,
+     166.134
+    ],
+    "write": 169.854
+   },
+   {
+    "i": 14,
+    "ko": "커피 한잔 할래?",
+    "ro": "keo-pi han-jjan hal-lae?",
+    "en": "Coffee, sometime?",
+    "t": [
+     174.404,
+     178.477,
+     182.408
+    ],
+    "gap": [
+     175.677,
+     179.608
+    ],
+    "write": 183.418
+   },
+   {
+    "i": 15,
+    "ko": "어디까지 갔어?",
+    "ro": "eo-di-kka-ji ga-sseo?",
+    "en": "Where are you two at?",
+    "t": [
+     187.968,
+     192.123,
+     196.121
+    ],
+    "gap": [
+     189.323,
+     193.321
+    ],
+    "write": 197.191
+   }
+  ]
+ },
+ {
+  "slug": "ch05",
+  "anchor": "#ch05",
+  "num": "05",
+  "kind": "chapter",
+  "title": "Food & Hangouts",
+  "kr": "먹방 · 약속",
+  "file": "audio/ch05.mp3",
+  "seconds": 211.38,
+  "items": [
+   {
+    "i": 1,
+    "ko": "배고파",
+    "ro": "bae-go-pa",
+    "en": "I'm starving.",
+    "t": [
+     7.23,
+     11.257,
+     15.146
+    ],
+    "gap": [
+     8.457,
+     12.346
+    ],
+    "write": 16.119
+   },
+   {
+    "i": 2,
+    "ko": "땡긴다",
+    "ro": "tteng-gin-da",
+    "en": "I'm craving it.",
+    "t": [
+     20.668,
+     25.013,
+     29.18
+    ],
+    "gap": [
+     22.213,
+     26.38
+    ],
+    "write": 30.39
+   },
+   {
+    "i": 3,
+    "ko": "한 입만",
+    "ro": "han ip-man",
+    "en": "Just one bite!",
+    "t": [
+     34.94,
+     39.487,
+     43.84
+    ],
+    "gap": [
+     36.687,
+     41.04
+    ],
+    "write": 45.21
+   },
+   {
+    "i": 4,
+    "ko": "먹고 가",
+    "ro": "meok-go ga",
+    "en": "Stay and eat before you leave.",
+    "t": [
+     49.76,
+     53.577,
+     57.28
+    ],
+    "gap": [
+     50.777,
+     54.48
+    ],
+    "write": 58.09
+   },
+   {
+    "i": 5,
+    "ko": "배부르다",
+    "ro": "bae-bu-reu-da",
+    "en": "I'm stuffed.",
+    "t": [
+     62.64,
+     66.567,
+     70.356
+    ],
+    "gap": [
+     63.767,
+     67.556
+    ],
+    "write": 71.246
+   },
+   {
+    "i": 6,
+    "ko": "쫄깃하다",
+    "ro": "jjol-ggit-ha-da",
+    "en": "So chewy and springy.",
+    "t": [
+     75.796,
+     79.724,
+     83.523
+    ],
+    "gap": [
+     76.924,
+     80.723
+    ],
+    "write": 84.413
+   },
+   {
+    "i": 7,
+    "ko": "여기 맛집이야",
+    "ro": "yeo-gi mat-jib-i-ya",
+    "en": "This place is famous for its food.",
+    "t": [
+     88.963,
+     93.116,
+     97.116
+    ],
+    "gap": [
+     90.316,
+     94.316
+    ],
+    "write": 98.186
+   },
+   {
+    "i": 8,
+    "ko": "개운하다",
+    "ro": "gae-un-ha-da",
+    "en": "So light and refreshed.",
+    "t": [
+     102.736,
+     107.673,
+     112.267
+    ],
+    "gap": [
+     104.753,
+     109.467
+    ],
+    "write": 113.857
+   },
+   {
+    "i": 9,
+    "ko": "살 것 같아",
+    "ro": "sal geot ga-ta",
+    "en": "I'm going to gain weight.",
+    "t": [
+     118.407,
+     122.281,
+     126.031
+    ],
+    "gap": [
+     119.481,
+     123.231
+    ],
+    "write": 126.886
+   },
+   {
+    "i": 10,
+    "ko": "야식",
+    "ro": "ya-sik",
+    "en": "Late-night snack (run).",
+    "t": [
+     131.436,
+     134.899,
+     138.286
+    ],
+    "gap": [
+     132.099,
+     135.486
+    ],
+    "write": 138.816
+   },
+   {
+    "i": 11,
+    "ko": "배달시켜",
+    "ro": "bae-dal-sik-yeo",
+    "en": "Let's order in.",
+    "t": [
+     143.366,
+     146.931,
+     150.413
+    ],
+    "gap": [
+     144.131,
+     147.613
+    ],
+    "write": 151.023
+   },
+   {
+    "i": 12,
+    "ko": "한상 차렸다",
+    "ro": "han-sang cha-ryeot-da",
+    "en": "(Someone) spread out a whole feast.",
+    "t": [
+     155.573,
+     159.919,
+     164.086
+    ],
+    "gap": [
+     157.119,
+     161.286
+    ],
+    "write": 165.306
+   },
+   {
+    "i": 13,
+    "ko": "치맥",
+    "ro": "chi-maek",
+    "en": "Chicken and beer night.",
+    "t": [
+     169.856,
+     173.15,
+     176.389
+    ],
+    "gap": [
+     170.35,
+     173.589
+    ],
+    "write": 176.789
+   },
+   {
+    "i": 14,
+    "ko": "배 터지게",
+    "ro": "bae teo-ji-ge",
+    "en": "Until I'm about to pop.",
+    "t": [
+     181.339,
+     185.187,
+     188.922
+    ],
+    "gap": [
+     182.387,
+     186.122
+    ],
+    "write": 189.752
+   },
+   {
+    "i": 15,
+    "ko": "다이어트는 내일부터",
+    "ro": "da-i-eo-teu-neun nae-il-bu-teo",
+    "en": "Diet starts tomorrow.",
+    "t": [
+     194.302,
+     200.319,
+     205.655
+    ],
+    "gap": [
+     196.759,
+     202.495
+    ],
+    "write": 207.585
+   }
+  ]
+ },
+ {
+  "slug": "ch06",
+  "anchor": "#ch06",
+  "num": "06",
+  "kind": "chapter",
+  "title": "Tired & Stressed",
+  "kr": "지침 · 스트레스",
+  "file": "audio/ch06.mp3",
+  "seconds": 234.2,
+  "items": [
+   {
+    "i": 1,
+    "ko": "지친다",
+    "ro": "ji-chin-da",
+    "en": "I'm worn out.",
+    "t": [
+     7.16,
+     11.713,
+     16.064
+    ],
+    "gap": [
+     8.913,
+     13.264
+    ],
+    "write": 17.441
+   },
+   {
+    "i": 2,
+    "ko": "죽겠어",
+    "ro": "juk-ke-sseo",
+    "en": "I'm dying (of heat/tiredness/cuteness).",
+    "t": [
+     21.991,
+     26.208,
+     30.268
+    ],
+    "gap": [
+     23.408,
+     27.468
+    ],
+    "write": 31.388
+   },
+   {
+    "i": 3,
+    "ko": "방전됐어",
+    "ro": "bang-jeon-dwae-sseo",
+    "en": "I'm completely out of battery.",
+    "t": [
+     35.938,
+     40.234,
+     44.37
+    ],
+    "gap": [
+     37.434,
+     41.57
+    ],
+    "write": 45.554
+   },
+   {
+    "i": 4,
+    "ko": "회사 가기 싫어",
+    "ro": "hoe-sa ga-gi sil-eo",
+    "en": "I don't want to go to work.",
+    "t": [
+     50.104,
+     57.874,
+     64.769
+    ],
+    "gap": [
+     53.274,
+     60.689
+    ],
+    "write": 67.249
+   },
+   {
+    "i": 5,
+    "ko": "답답해",
+    "ro": "dap-dap-hae",
+    "en": "I feel stuck.",
+    "t": [
+     72.199,
+     76.608,
+     80.838
+    ],
+    "gap": [
+     73.808,
+     78.038
+    ],
+    "write": 82.108
+   },
+   {
+    "i": 6,
+    "ko": "현타 왔다",
+    "ro": "hyeon-ta wat-da",
+    "en": "Sudden clarity hit me.",
+    "t": [
+     86.658,
+     91.17,
+     95.487
+    ],
+    "gap": [
+     88.37,
+     92.687
+    ],
+    "write": 96.827
+   },
+   {
+    "i": 7,
+    "ko": "번아웃",
+    "ro": "beon-a-ut",
+    "en": "I'm burnt out.",
+    "t": [
+     101.377,
+     104.949,
+     108.436
+    ],
+    "gap": [
+     102.149,
+     105.636
+    ],
+    "write": 109.046
+   },
+   {
+    "i": 8,
+    "ko": "졸려",
+    "ro": "jol-lyeo",
+    "en": "I'm so sleepy.",
+    "t": [
+     113.596,
+     118.044,
+     122.325
+    ],
+    "gap": [
+     115.244,
+     119.525
+    ],
+    "write": 123.635
+   },
+   {
+    "i": 9,
+    "ko": "스트레스 풀자",
+    "ro": "seu-teu-re-seu pul-ja",
+    "en": "Let's blow off some steam.",
+    "t": [
+     128.185,
+     132.24,
+     136.144
+    ],
+    "gap": [
+     129.44,
+     133.344
+    ],
+    "write": 137.134
+   },
+   {
+    "i": 10,
+    "ko": "집에 가고 싶다",
+    "ro": "jib-e ga-go sip-da",
+    "en": "I want to go home.",
+    "t": [
+     141.684,
+     146.036,
+     150.207
+    ],
+    "gap": [
+     143.236,
+     147.407
+    ],
+    "write": 151.427
+   },
+   {
+    "i": 11,
+    "ko": "월요병",
+    "ro": "wol-yo-byeong",
+    "en": "The Monday blues.",
+    "t": [
+     155.977,
+     159.964,
+     163.816
+    ],
+    "gap": [
+     157.164,
+     161.016
+    ],
+    "write": 164.755
+   },
+   {
+    "i": 12,
+    "ko": "하루가 길다",
+    "ro": "ha-ru-ga gil-da",
+    "en": "This day will not end.",
+    "t": [
+     169.306,
+     173.628,
+     177.773
+    ],
+    "gap": [
+     170.828,
+     174.973
+    ],
+    "write": 178.973
+   },
+   {
+    "i": 13,
+    "ko": "오늘 그냥 쉬자",
+    "ro": "o-neul geu-nyang swi-ja",
+    "en": "Let's just take it easy today.",
+    "t": [
+     183.523,
+     191.852,
+     199.221
+    ],
+    "gap": [
+     186.922,
+     194.861
+    ],
+    "write": 201.881
+   },
+   {
+    "i": 14,
+    "ko": "에너지 다 닳았어",
+    "ro": "e-neo-ji da dal-ha-sseo",
+    "en": "My battery is at 1%.",
+    "t": [
+     207.091,
+     211.712,
+     216.123
+    ],
+    "gap": [
+     208.912,
+     213.323
+    ],
+    "write": 217.553
+   },
+   {
+    "i": 15,
+    "ko": "불태웠다",
+    "ro": "bul-tae-wot-da",
+    "en": "I went all in.",
+    "t": [
+     222.103,
+     225.906,
+     229.6
+    ],
+    "gap": [
+     223.106,
+     226.8
+    ],
+    "write": 230.4
+   }
+  ]
+ },
+ {
+  "slug": "ch07",
+  "anchor": "#ch07",
+  "num": "07",
+  "kind": "chapter",
+  "title": "Honesty & Secrets",
+  "kr": "솔직 · 비밀",
+  "file": "audio/ch07.mp3",
+  "seconds": 219.65,
+  "items": [
+   {
+    "i": 1,
+    "ko": "솔직히",
+    "ro": "sol-jik-hi",
+    "en": "Honestly?",
+    "t": [
+     6.78,
+     10.868,
+     14.805
+    ],
+    "gap": [
+     8.068,
+     12.005
+    ],
+    "write": 15.825
+   },
+   {
+    "i": 2,
+    "ko": "비밀인데",
+    "ro": "bi-mil-in-de",
+    "en": "I have a secret, actually…",
+    "t": [
+     20.375,
+     24.256,
+     28.012
+    ],
+    "gap": [
+     21.456,
+     25.212
+    ],
+    "write": 28.862
+   },
+   {
+    "i": 3,
+    "ko": "말해도 돼?",
+    "ro": "mal-hae-do dwae?",
+    "en": "Can I tell you something?",
+    "t": [
+     33.412,
+     37.028,
+     40.556
+    ],
+    "gap": [
+     34.228,
+     37.756
+    ],
+    "write": 41.206
+   },
+   {
+    "i": 4,
+    "ko": "눈치 챘어?",
+    "ro": "nun-chi cha-sseo?",
+    "en": "Did you notice?",
+    "t": [
+     45.756,
+     49.493,
+     53.133
+    ],
+    "gap": [
+     46.693,
+     50.333
+    ],
+    "write": 53.883
+   },
+   {
+    "i": 5,
+    "ko": "아무한테도 말하지 마",
+    "ro": "a-mu-han-te-do mal-ha-ji ma",
+    "en": "Don't tell a soul.",
+    "t": [
+     58.433,
+     62.936,
+     67.243
+    ],
+    "gap": [
+     60.136,
+     64.443
+    ],
+    "write": 68.585
+   },
+   {
+    "i": 6,
+    "ko": "딴 데서 들었어",
+    "ro": "ttan teseo deul-eo-sseo",
+    "en": "I heard it through the grapevine.",
+    "t": [
+     73.135,
+     77.345,
+     81.397
+    ],
+    "gap": [
+     74.545,
+     78.597
+    ],
+    "write": 82.511
+   },
+   {
+    "i": 7,
+    "ko": "궁금해 죽겠어",
+    "ro": "gung-geum-hae juk-ke-sseo",
+    "en": "I'm dying to know.",
+    "t": [
+     87.061,
+     91.107,
+     95.01
+    ],
+    "gap": [
+     88.307,
+     92.21
+    ],
+    "write": 96.0
+   },
+   {
+    "i": 8,
+    "ko": "얼버무리지 마",
+    "ro": "eol-beo-mu-ri-ji ma",
+    "en": "Stop dodging the question.",
+    "t": [
+     100.55,
+     105.334,
+     109.867
+    ],
+    "gap": [
+     102.504,
+     107.067
+    ],
+    "write": 111.408
+   },
+   {
+    "i": 9,
+    "ko": "시치미 떼지 마",
+    "ro": "si-chi-mi tte-ji ma",
+    "en": "Don't play innocent.",
+    "t": [
+     115.958,
+     120.278,
+     124.43
+    ],
+    "gap": [
+     117.478,
+     121.63
+    ],
+    "write": 125.63
+   },
+   {
+    "i": 10,
+    "ko": "풀려버렸어",
+    "ro": "pul-lyeo-beo-ryeo-sseo",
+    "en": "The secret got out.",
+    "t": [
+     130.18,
+     134.612,
+     138.864
+    ],
+    "gap": [
+     131.812,
+     136.064
+    ],
+    "write": 140.154
+   },
+   {
+    "i": 11,
+    "ko": "소문 들었어?",
+    "ro": "so-mun deul-eo-sseo?",
+    "en": "Have you heard?",
+    "t": [
+     144.704,
+     148.494,
+     152.177
+    ],
+    "gap": [
+     145.694,
+     149.377
+    ],
+    "write": 152.967
+   },
+   {
+    "i": 12,
+    "ko": "찔렸어?",
+    "ro": "jjil-lyeo-sseo?",
+    "en": "Did that hit a nerve?",
+    "t": [
+     157.517,
+     161.19,
+     164.771
+    ],
+    "gap": [
+     158.39,
+     161.971
+    ],
+    "write": 165.471
+   },
+   {
+    "i": 13,
+    "ko": "사실은 있잖아",
+    "ro": "sa-sil-eun it-jan-a",
+    "en": "Well, the thing is…",
+    "t": [
+     170.021,
+     174.389,
+     178.571
+    ],
+    "gap": [
+     171.589,
+     175.771
+    ],
+    "write": 179.801
+   },
+   {
+    "i": 14,
+    "ko": "별거 아니었어",
+    "ro": "byeol-geo a-ni-eo-sseo",
+    "en": "It was nothing after all.",
+    "t": [
+     184.351,
+     191.901,
+     198.594
+    ],
+    "gap": [
+     187.431,
+     194.634
+    ],
+    "write": 201.004
+   },
+   {
+    "i": 15,
+    "ko": "끝까지 들어 봐",
+    "ro": "kkeut-kka-ji deul-eo bwa",
+    "en": "Hear me out till the end.",
+    "t": [
+     205.844,
+     210.291,
+     214.554
+    ],
+    "gap": [
+     207.491,
+     211.754
+    ],
+    "write": 215.854
+   }
+  ]
+ },
+ {
+  "slug": "ch08",
+  "anchor": "#ch08",
+  "num": "08",
+  "kind": "chapter",
+  "title": "Money & Work Life",
+  "kr": "돈 · 회사 생활",
+  "file": "audio/ch08.mp3",
+  "seconds": 201.7,
+  "items": [
+   {
+    "i": 1,
+    "ko": "월급날",
+    "ro": "wol-geum-nal",
+    "en": "Payday.",
+    "t": [
+     7.27,
+     11.037,
+     14.699
+    ],
+    "gap": [
+     8.237,
+     11.899
+    ],
+    "write": 15.469
+   },
+   {
+    "i": 2,
+    "ko": "가성비",
+    "ro": "ga-seong-bi",
+    "en": "Good value.",
+    "t": [
+     20.019,
+     23.62,
+     27.129
+    ],
+    "gap": [
+     20.82,
+     24.329
+    ],
+    "write": 27.769
+   },
+   {
+    "i": 3,
+    "ko": "칼퇴",
+    "ro": "kal-toe",
+    "en": "Leaving exactly on time.",
+    "t": [
+     32.319,
+     35.722,
+     39.07
+    ],
+    "gap": [
+     32.922,
+     36.27
+    ],
+    "write": 39.56
+   },
+   {
+    "i": 4,
+    "ko": "야근",
+    "ro": "ya-geun",
+    "en": "Overtime.",
+    "t": [
+     44.11,
+     48.391,
+     52.509
+    ],
+    "gap": [
+     45.591,
+     49.709
+    ],
+    "write": 53.686
+   },
+   {
+    "i": 5,
+    "ko": "월세",
+    "ro": "wol-se",
+    "en": "Rent (monthly).",
+    "t": [
+     58.237,
+     61.658,
+     65.013
+    ],
+    "gap": [
+     58.858,
+     62.213
+    ],
+    "write": 65.513
+   },
+   {
+    "i": 6,
+    "ko": "관리비",
+    "ro": "gwan-ri-bi",
+    "en": "The building maintenance fee.",
+    "t": [
+     70.063,
+     73.819,
+     77.474
+    ],
+    "gap": [
+     71.019,
+     74.674
+    ],
+    "write": 78.234
+   },
+   {
+    "i": 7,
+    "ko": "환급금",
+    "ro": "hwan-geum-geum",
+    "en": "Tax refund.",
+    "t": [
+     82.784,
+     86.488,
+     90.087
+    ],
+    "gap": [
+     83.688,
+     87.287
+    ],
+    "write": 90.797
+   },
+   {
+    "i": 8,
+    "ko": "부럽다",
+    "ro": "bu-reop-da",
+    "en": "I'm so jealous.",
+    "t": [
+     95.347,
+     100.469,
+     105.128
+    ],
+    "gap": [
+     97.439,
+     102.328
+    ],
+    "write": 106.776
+   },
+   {
+    "i": 9,
+    "ko": "재테크",
+    "ro": "jae-te-keu",
+    "en": "Building wealth — saving, investing, side income.",
+    "t": [
+     111.326,
+     114.908,
+     118.406
+    ],
+    "gap": [
+     112.108,
+     115.606
+    ],
+    "write": 119.036
+   },
+   {
+    "i": 10,
+    "ko": "무지출 챌린지",
+    "ro": "mu-ji-chul chael-lin-ji",
+    "en": "No-spend challenge.",
+    "t": [
+     123.586,
+     127.957,
+     132.154
+    ],
+    "gap": [
+     125.157,
+     129.354
+    ],
+    "write": 133.394
+   },
+   {
+    "i": 11,
+    "ko": "소확행",
+    "ro": "so-hwak-haeng",
+    "en": "Small but certain joy.",
+    "t": [
+     137.944,
+     141.629,
+     145.214
+    ],
+    "gap": [
+     138.829,
+     142.414
+    ],
+    "write": 145.914
+   },
+   {
+    "i": 12,
+    "ko": "지름",
+    "ro": "ji-reum",
+    "en": "An impulse buy.",
+    "t": [
+     150.464,
+     153.901,
+     157.27
+    ],
+    "gap": [
+     151.101,
+     154.47
+    ],
+    "write": 157.78
+   },
+   {
+    "i": 13,
+    "ko": "월급 루팡",
+    "ro": "wol-geum rupang",
+    "en": "Getting paid while doing (almost) nothing.",
+    "t": [
+     162.33,
+     166.068,
+     169.692
+    ],
+    "gap": [
+     163.268,
+     166.892
+    ],
+    "write": 170.432
+   },
+   {
+    "i": 14,
+    "ko": "회식",
+    "ro": "hoe-sik",
+    "en": "The office dinner.",
+    "t": [
+     174.982,
+     178.197,
+     181.366
+    ],
+    "gap": [
+     175.397,
+     178.566
+    ],
+    "write": 181.706
+   },
+   {
+    "i": 15,
+    "ko": "이번 달은 텅장",
+    "ro": "ibeon daleun teong-jang",
+    "en": "My account is at zero this month.",
+    "t": [
+     186.256,
+     191.513,
+     196.216
+    ],
+    "gap": [
+     188.403,
+     193.416
+    ],
+    "write": 197.896
+   }
+  ]
+ },
+ {
+  "slug": "ch09",
+  "anchor": "#ch09",
+  "num": "09",
+  "kind": "chapter",
+  "title": "Friends & Group Chat",
+  "kr": "친구 · 단톡방",
+  "file": "audio/ch09.mp3",
+  "seconds": 196.69,
+  "items": [
+   {
+    "i": 1,
+    "ko": "읽씹",
+    "ro": "ik-ssip",
+    "en": "Left on read.",
+    "t": [
+     7.69,
+     11.027,
+     14.306
+    ],
+    "gap": [
+     8.227,
+     11.506
+    ],
+    "write": 14.736
+   },
+   {
+    "i": 2,
+    "ko": "톡 보내",
+    "ro": "tok bo-nae",
+    "en": "Text me.",
+    "t": [
+     19.286,
+     22.757,
+     26.151
+    ],
+    "gap": [
+     19.957,
+     23.351
+    ],
+    "write": 26.691
+   },
+   {
+    "i": 3,
+    "ko": "단톡",
+    "ro": "dan-tok",
+    "en": "The group chat.",
+    "t": [
+     31.241,
+     34.676,
+     38.042
+    ],
+    "gap": [
+     31.876,
+     35.242
+    ],
+    "write": 38.552
+   },
+   {
+    "i": 4,
+    "ko": "밈",
+    "ro": "mim",
+    "en": "A meme.",
+    "t": [
+     43.102,
+     46.483,
+     49.803
+    ],
+    "gap": [
+     43.683,
+     47.003
+    ],
+    "write": 50.263
+   },
+   {
+    "i": 5,
+    "ko": "이모티콘",
+    "ro": "i-mo-ti-kon",
+    "en": "A sticker.",
+    "t": [
+     54.813,
+     58.676,
+     62.423
+    ],
+    "gap": [
+     55.876,
+     59.623
+    ],
+    "write": 63.263
+   },
+   {
+    "i": 6,
+    "ko": "영통",
+    "ro": "yeong-tong",
+    "en": "A video call.",
+    "t": [
+     67.813,
+     71.576,
+     75.223
+    ],
+    "gap": [
+     68.776,
+     72.423
+    ],
+    "write": 75.983
+   },
+   {
+    "i": 7,
+    "ko": "프사",
+    "ro": "peu-sa",
+    "en": "(My/your) profile pic.",
+    "t": [
+     80.533,
+     83.826,
+     87.068
+    ],
+    "gap": [
+     81.026,
+     84.268
+    ],
+    "write": 87.468
+   },
+   {
+    "i": 8,
+    "ko": "찐친",
+    "ro": "jjin-chin",
+    "en": "A real one.",
+    "t": [
+     92.018,
+     95.405,
+     98.733
+    ],
+    "gap": [
+     92.605,
+     95.933
+    ],
+    "write": 99.203
+   },
+   {
+    "i": 9,
+    "ko": "인증샷",
+    "ro": "in-jeung-syap",
+    "en": "The photo for the feed.",
+    "t": [
+     103.753,
+     107.272,
+     110.713
+    ],
+    "gap": [
+     104.472,
+     107.913
+    ],
+    "write": 111.293
+   },
+   {
+    "i": 10,
+    "ko": "답장 늦어서 미안",
+    "ro": "dap-jang neu-jeo-seo mi-an",
+    "en": "Sorry for the slow reply.",
+    "t": [
+     115.843,
+     121.399,
+     126.333
+    ],
+    "gap": [
+     118.109,
+     123.413
+    ],
+    "write": 128.123
+   },
+   {
+    "i": 11,
+    "ko": "만나서 보자",
+    "ro": "man-na-seo bo-ja",
+    "en": "Let's talk in person.",
+    "t": [
+     132.673,
+     136.477,
+     140.17
+    ],
+    "gap": [
+     133.677,
+     137.37
+    ],
+    "write": 140.97
+   },
+   {
+    "i": 12,
+    "ko": "댓글 봤어?",
+    "ro": "dae-keul bwa-sseo?",
+    "en": "Check the comments.",
+    "t": [
+     145.52,
+     149.232,
+     152.839
+    ],
+    "gap": [
+     146.432,
+     150.039
+    ],
+    "write": 153.569
+   },
+   {
+    "i": 13,
+    "ko": "단톡 죽었네",
+    "ro": "dan-tok jugeot-ne",
+    "en": "Nobody's talking. Chat's gone quiet.",
+    "t": [
+     158.119,
+     162.46,
+     166.616
+    ],
+    "gap": [
+     159.66,
+     163.816
+    ],
+    "write": 167.826
+   },
+   {
+    "i": 14,
+    "ko": "방금 그거 봤어?",
+    "ro": "bang-geum geu-geo bwa-sseo?",
+    "en": "Did you see that just now?!",
+    "t": [
+     172.376,
+     176.388,
+     180.268
+    ],
+    "gap": [
+     173.588,
+     177.468
+    ],
+    "write": 181.228
+   },
+   {
+    "i": 15,
+    "ko": "공유 좀",
+    "ro": "gong-yu jom",
+    "en": "Send it over.",
+    "t": [
+     185.778,
+     189.142,
+     192.442
+    ],
+    "gap": [
+     186.342,
+     189.642
+    ],
+    "write": 192.892
+   }
+  ]
+ },
+ {
+  "slug": "ch10",
+  "anchor": "#ch10",
+  "num": "10",
+  "kind": "chapter",
+  "title": "Variety Show Classics",
+  "kr": "예능 레전드 리액션",
+  "file": "audio/ch10.mp3",
+  "seconds": 217.89,
+  "items": [
+   {
+    "i": 1,
+    "ko": "레알",
+    "ro": "re-al",
+    "en": "For real.",
+    "t": [
+     7.97,
+     11.388,
+     14.737
+    ],
+    "gap": [
+     8.588,
+     11.937
+    ],
+    "write": 15.237
+   },
+   {
+    "i": 2,
+    "ko": "쩐다",
+    "ro": "jjeon-da",
+    "en": "That's crazy good.",
+    "t": [
+     19.787,
+     23.988,
+     28.028
+    ],
+    "gap": [
+     21.188,
+     25.228
+    ],
+    "write": 29.128
+   },
+   {
+    "i": 3,
+    "ko": "이거 실화?",
+    "ro": "i-geo sil-hwa?",
+    "en": "Is this actually happening?",
+    "t": [
+     33.678,
+     37.866,
+     41.91
+    ],
+    "gap": [
+     35.066,
+     39.11
+    ],
+    "write": 43.01
+   },
+   {
+    "i": 4,
+    "ko": "완전 웃겨",
+    "ro": "wan-jeon ut-gyeo",
+    "en": "So funny.",
+    "t": [
+     47.56,
+     52.509,
+     57.104
+    ],
+    "gap": [
+     49.579,
+     54.304
+    ],
+    "write": 58.694
+   },
+   {
+    "i": 5,
+    "ko": "소름",
+    "ro": "so-reum",
+    "en": "Goosebumps.",
+    "t": [
+     63.244,
+     66.635,
+     69.958
+    ],
+    "gap": [
+     63.835,
+     67.158
+    ],
+    "write": 70.428
+   },
+   {
+    "i": 6,
+    "ko": "존잼",
+    "ro": "jon-jaem",
+    "en": "Genuinely fun.",
+    "t": [
+     74.978,
+     78.514,
+     81.968
+    ],
+    "gap": [
+     75.714,
+     79.168
+    ],
+    "write": 82.558
+   },
+   {
+    "i": 7,
+    "ko": "노잼",
+    "ro": "no-jaem",
+    "en": "So boring.",
+    "t": [
+     87.108,
+     90.855,
+     94.509
+    ],
+    "gap": [
+     88.055,
+     91.709
+    ],
+    "write": 95.269
+   },
+   {
+    "i": 8,
+    "ko": "반전의 반전",
+    "ro": "ban-jeon-ui ban-jeon",
+    "en": "The plot twists again.",
+    "t": [
+     99.819,
+     103.975,
+     107.977
+    ],
+    "gap": [
+     101.175,
+     105.177
+    ],
+    "write": 109.047
+   },
+   {
+    "i": 9,
+    "ko": "몰입 됐어",
+    "ro": "mol-ip dwae-sseo",
+    "en": "I couldn't stop watching.",
+    "t": [
+     113.597,
+     117.567,
+     121.407
+    ],
+    "gap": [
+     114.767,
+     118.607
+    ],
+    "write": 122.337
+   },
+   {
+    "i": 10,
+    "ko": "정주행",
+    "ro": "jeong-ju-haeng",
+    "en": "Bingeing it from episode one.",
+    "t": [
+     126.887,
+     130.956,
+     134.877
+    ],
+    "gap": [
+     128.156,
+     132.077
+    ],
+    "write": 135.877
+   },
+   {
+    "i": 11,
+    "ko": "예능 감",
+    "ro": "ye-neung gam",
+    "en": "That person is just naturally funny on camera.",
+    "t": [
+     140.427,
+     144.203,
+     147.869
+    ],
+    "gap": [
+     141.403,
+     145.069
+    ],
+    "write": 148.639
+   },
+   {
+    "i": 12,
+    "ko": "명장면",
+    "ro": "myeong-jang-myeon",
+    "en": "The iconic scene.",
+    "t": [
+     153.189,
+     156.916,
+     160.543
+    ],
+    "gap": [
+     154.116,
+     157.743
+    ],
+    "write": 161.283
+   },
+   {
+    "i": 13,
+    "ko": "티키타카",
+    "ro": "ti-ki-ta-ka",
+    "en": "Such great chemistry between two people.",
+    "t": [
+     165.833,
+     169.756,
+     173.555
+    ],
+    "gap": [
+     166.956,
+     170.755
+    ],
+    "write": 174.445
+   },
+   {
+    "i": 14,
+    "ko": "폭소",
+    "ro": "pok-so",
+    "en": "I lost it laughing.",
+    "t": [
+     178.995,
+     188.714,
+     197.333
+    ],
+    "gap": [
+     182.964,
+     192.233
+    ],
+    "write": 200.446
+   },
+   {
+    "i": 15,
+    "ko": "도파민",
+    "ro": "do-pa-min",
+    "en": "That's my dopamine hit.",
+    "t": [
+     206.306,
+     209.918,
+     213.441
+    ],
+    "gap": [
+     207.118,
+     210.641
+    ],
+    "write": 214.09
+   }
+  ]
+ },
+ {
+  "slug": "bonus_slang",
+  "anchor": "#slang",
+  "num": "★",
+  "kind": "bonus",
+  "title": "Bonus · The Group-Chat Survival Kit",
+  "kr": "단톡방 줄임말 8종",
+  "file": "audio/bonus_slang.mp3",
+  "seconds": 165.45,
+  "items": [
+   {
+    "i": 1,
+    "ko": "ㅋㅋㅋ",
+    "ro": "keu-keu-keu",
+    "en": "lol",
+    "t": [
+     7.6,
+     18.886,
+     28.903
+    ],
+    "gap": [
+     12.206,
+     22.973
+    ],
+    "write": 32.513,
+    "ex": 37.743,
+    "exko": "진짜 웃기다 ㅋㅋㅋ",
+    "exen": "That's so funny lol",
+    "exg": 39.823
+   },
+   {
+    "i": 2,
+    "ko": "ㅎㅎ",
+    "ro": "heu-heu",
+    "en": "hehe",
+    "t": [
+     44.373,
+     48.487,
+     52.45
+    ],
+    "gap": [
+     45.687,
+     49.65
+    ],
+    "write": 53.49,
+    "ex": 56.69,
+    "exko": "잘 지내요? ㅎㅎ",
+    "exen": "How have you been? hehe",
+    "exg": 58.13
+   },
+   {
+    "i": 3,
+    "ko": "ㅠㅠ",
+    "ro": "yu-yu · oo-oo",
+    "en": "crying",
+    "t": [
+     62.68,
+     66.763,
+     70.707
+    ],
+    "gap": [
+     63.963,
+     67.907
+    ],
+    "write": 71.727,
+    "ex": 74.927,
+    "exko": "배고파 ㅠㅠ",
+    "exen": "I'm hungry, so sad",
+    "exg": 77.727
+   },
+   {
+    "i": 4,
+    "ko": "ㅇㅈ",
+    "ro": "in-jeong",
+    "en": "Facts.",
+    "t": [
+     83.137,
+     86.425,
+     89.66
+    ],
+    "gap": [
+     83.625,
+     86.86
+    ],
+    "write": 90.05,
+    "ex": 93.25,
+    "exko": "ㅇㅈ! 나도 그렇게 생각해",
+    "exen": "Facts! I think so too.",
+    "exg": 95.21
+   },
+   {
+    "i": 5,
+    "ko": "ㄹㅇ",
+    "ro": "re-ol → “real”",
+    "en": "For real.",
+    "t": [
+     99.76,
+     103.21,
+     106.582
+    ],
+    "gap": [
+     100.41,
+     103.782
+    ],
+    "write": 107.102,
+    "ex": 110.302,
+    "exko": "ㄹㅇ? 나도 가고 싶어",
+    "exen": "For real? I want to go too.",
+    "exg": 112.762
+   },
+   {
+    "i": 6,
+    "ko": "ㄱㅅ",
+    "ro": "gam-sa",
+    "en": "Thanks!",
+    "t": [
+     117.682,
+     121.216,
+     124.658
+    ],
+    "gap": [
+     118.416,
+     121.858
+    ],
+    "write": 125.238,
+    "ex": 128.438,
+    "exko": "도와줘서 ㄱㅅ!",
+    "exen": "Thanks for helping!",
+    "exg": 129.538
+   },
+   {
+    "i": 7,
+    "ko": "ㅇㅋ",
+    "ro": "o-kei → “OK”",
+    "en": "OK.",
+    "t": [
+     134.088,
+     137.408,
+     140.667
+    ],
+    "gap": [
+     134.608,
+     137.867
+    ],
+    "write": 141.087,
+    "ex": 144.287,
+    "exko": "6시에 만나 ㅇㅋ?",
+    "exen": "Meet at 6, ok?",
+    "exg": 145.537
+   },
+   {
+    "i": 8,
+    "ko": "ㅈㅅ",
+    "ro": "joe-song",
+    "en": "Sorry!",
+    "t": [
+     150.087,
+     153.42,
+     156.694
+    ],
+    "gap": [
+     150.62,
+     153.894
+    ],
+    "write": 157.124,
+    "ex": 160.324,
+    "exko": "늦어서 ㅈㅅ",
+    "exen": "Sorry I'm late.",
+    "exg": 161.654
+   }
+  ]
+ }
+];
 
-  // Timeline used for the live "now" line + step highlight
-  const TL = [{t:0, step:null, text:"Intro · Listen, repeat out loud, write ×3"}];
-  EXPRS.forEach(function(e){
-    e.times.forEach(function(t,r){ TL.push({t:t, step:"listen", text:"LISTEN · "+e.ko+" — "+ROUNDS[r]}); });
-    TL.push({t:e.gaps[0], step:"repeat", text:"REPEAT · "+e.ko+" — say it out loud"});
-    TL.push({t:e.gaps[1], step:"repeat", text:"REPEAT · "+e.ko+" — say it out loud"});
-    TL.push({t:e.write, step:"write", text:"WRITE · "+e.ko+" — say it again, then write it 3×"});
-  });
-  TL.sort(function(a,b){ return a.t-b.t; });
-
-  const $ = function(id){ return document.getElementById(id); };
-  const audio = $("audio");
-  const playBtn = $("playBtn"), icoPlay = $("icoPlay"), icoPause = $("icoPause");
-  const scrub = $("scrub"), fill = $("scrubFill"), knob = $("scrubKnob");
-  const tCur = $("tCur"), tDur = $("tDur"), nowLine = $("nowLine");
-  const live = $("live"), soon = $("soon"), cueCard = $("cueCard"), playerCard = $("playerCard");
-  const steps = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
-  const speedBtns = $("speedBtns");
-  let cur = "ch01", curDur = SAMPLE.dur, rate = 1, dragging = false, raf = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $("audio");
+  var playBtn = $("playBtn"), icoPlay = $("icoPlay"), icoPause = $("icoPause");
+  var scrub = $("scrub"), fill = $("scrubFill"), knob = $("scrubKnob");
+  var tCur = $("tCur"), tDur = $("tDur"), nowLine = $("nowLine");
+  var live = $("live"), loading = $("loading"), playerCard = $("playerCard");
+  var steps = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+  var speedBtns = $("speedBtns"), repeatBtns = $("repeatBtns");
+  var ROUNDS = ["0.78× slow", "0.88× medium", "1.00× natural"];
+  var CHIP_LABELS = ["0.78×", "0.88×", "1.00×"];
+  var cur = 0, curDur = 0, rate = 1, repeatMode = "off", dragging = false, raf = null, tl = [], wantPlay = false;
 
   function fmt(s){
     if(!isFinite(s) || s < 0) s = 0;
-    const m = Math.floor(s/60), sec = Math.floor(s%60);
+    var m = Math.floor(s/60), sec = Math.floor(s%60);
     return m + ":" + (sec<10 ? "0" : "") + sec;
   }
+  function pct(n){ return ("0" + n).slice(-2); }
 
-  // ── chapters list ──
-  function renderChapters(){
-    const nav = $("chapList");
-    nav.innerHTML = "";
-    CHAPTERS.forEach(function(c){
-      const a = document.createElement("a");
-      a.className = "chap" + (c.ready ? " ready" : "") + (c.slug === cur ? " on" : "");
-      a.href = "#" + c.slug;
-      a.dataset.slug = c.slug;
-      a.innerHTML = '<span class="cnum">' + c.num + '</span>' +
+  function trackBySlug(slug){
+    for(var i=0;i<TRACKS.length;i++){ if(TRACKS[i].slug === slug || TRACKS[i].anchor === "#" + slug) return i; }
+    return -1;
+  }
+  function buildTL(t){
+    var out = [{t:0, step:null, text:"Intro · Listen, repeat out loud, write ×3"}];
+    t.items.forEach(function(e){
+      e.t.forEach(function(ts, r){
+        out.push({t:ts, step:"listen", text:"LISTEN · " + e.ko + " — " + ROUNDS[r]});
+      });
+      out.push({t:e.gap[0], step:"repeat", text:"REPEAT · " + e.ko + " — say it out loud"});
+      out.push({t:e.gap[1], step:"repeat", text:"REPEAT · " + e.ko + " — say it out loud"});
+      out.push({t:e.write, step:"write", text:"WRITE · " + e.ko + " — say it once more, then write it 3×"});
+      if(e.ex != null){
+        out.push({t:e.ex, step:"listen", text:"LISTEN · " + e.exko + " — example line"});
+        out.push({t:e.exg, step:"repeat", text:"REPEAT · " + e.exko + " — your turn"});
+      }
+    });
+    out.sort(function(a,b){ return a.t - b.t; });
+    return out;
+  }
+
+  // ── track strip + chapter list ──
+  function renderNav(){
+    var strip = $("trackStrip"), nav = $("chapList");
+    strip.innerHTML = ""; nav.innerHTML = "";
+    TRACKS.forEach(function(c, i){
+      var a = document.createElement("a");
+      a.className = "tchip" + (c.kind === "bonus" ? " bonus" : "") + (i === cur ? " on" : "");
+      a.href = c.anchor; a.dataset.slug = c.slug;
+      a.innerHTML = (c.kind === "bonus" ? "★" : c.num) + "<small>" + fmt(c.seconds) + "</small>";
+      a.setAttribute("aria-label", (c.kind === "bonus" ? "Bonus track" : "Chapter " + c.num) + ", " + c.title + ", " + fmt(c.seconds));
+      strip.appendChild(a);
+
+      var b = document.createElement("a");
+      b.className = "chap ready" + (i === cur ? " on" : "");
+      b.href = c.anchor; b.dataset.slug = c.slug;
+      b.innerHTML = '<span class="cnum">' + c.num + '</span>' +
         '<span class="cmid"><span class="ct">' + c.title + '</span><br><span class="ckr">' + c.kr + '</span></span>' +
-        '<span class="cst">' + (c.ready ? '▶ Sample' : 'Soon') + '</span>';
-      nav.appendChild(a);
+        '<span class="cst">' + (i === cur ? '▶ Playing' : fmt(c.seconds)) + '</span>';
+      nav.appendChild(b);
     });
   }
 
-  // ── cue list (ch01 only) ──
+  // ── cue list ──
   function renderCues(){
-    const box = $("cueRows");
+    var box = $("cueRows");
     box.innerHTML = "";
-    EXPRS.forEach(function(e, i){
-      const row = document.createElement("div");
+    var t = TRACKS[cur];
+    $("cueNote").innerHTML = t.kind === "bonus"
+      ? "<b>0.78× / 0.88× / 1.00×</b> · gaps 2.8 s / 2.8 s / 3.2 s+ · 8 shorthands + example line"
+      : "<b>0.78× / 0.88× / 1.00×</b> · gaps 2.8 s / 2.8 s / 3.2 s+ · 15 expressions";
+    t.items.forEach(function(e, idx){
+      var row = document.createElement("div");
       row.className = "cue-row";
-      let chips = "";
-      e.times.forEach(function(t, r){
-        chips += '<button class="chip" type="button" data-t="' + t + '" aria-label="Jump to ' + e.ko + ' ' + ROUNDS[r] + '">' +
-          ROUNDS[r].split(" ")[0] + '<i>' + fmt(t) + '</i></button>';
+      var chips = "";
+      e.t.forEach(function(ts, r){
+        chips += '<button class="chip" type="button" data-t="' + ts + '" aria-label="Jump to ' + e.ko + ' ' + ROUNDS[r] + '">' +
+          CHIP_LABELS[r] + '<i>' + fmt(ts) + '</i></button>';
       });
-      row.innerHTML = '<span class="cue-n">' + ("0" + (i+1)).slice(-2) + '</span>' +
+      if(e.ex != null){
+        chips += '<button class="chip ex" type="button" data-t="' + e.ex + '" aria-label="Jump to example line">Example<i>' + fmt(e.ex) + '</i></button>';
+      }
+      row.innerHTML = '<span class="cue-n">' + pct(e.i) + '</span>' +
         '<div class="cue-mid"><div class="cue-k">' + e.ko + '<small>' + e.ro + '</small></div>' +
-        '<div class="cue-e">' + e.en + '</div></div>' +
+        '<div class="cue-e">' + e.en + '</div>' +
+        (e.exko ? '<div class="cue-ex">↳ ' + e.exko + ' — ' + e.exen + '</div>' : '') + '</div>' +
         '<div class="cue-chips">' + chips + '</div>';
       box.appendChild(row);
     });
-    box.addEventListener("click", function(ev){
-      const b = ev.target.closest(".chip");
-      if(!b) return;
-      seek(+b.dataset.t, true);
-    });
   }
 
+  function allChips(){ return Array.prototype.slice.call(document.querySelectorAll("#cueRows .chip")); }
+
+  // ── routing ──
   function route(){
-    const h = (location.hash || "").replace("#", "");
-    if(h === "top" || h === ""){
-      cur = "ch01";
-      window.scrollTo({top:0, behavior:"auto"});
-    } else if(CHAPTERS.some(function(c){ return c.slug === h; })) {
-      cur = h;
-    } else {
-      cur = "ch01";
+    var h = (location.hash || "").replace("#", "");
+    var idx = trackBySlug(h);
+    if(h === "top" || h === "" || idx < 0){
+      if(h !== "top" && h !== ""){ location.hash = TRACKS[cur].anchor; return; }
+      idx = 0;
     }
-    applyChapter();
+    select(idx, false);
+    if(h === "top" || h === "") window.scrollTo({top:0, behavior:"auto"});
   }
 
-  function applyChapter(){
-    const c = CHAPTERS.find(function(x){ return x.slug === cur; });
-    renderChapters();
+  function select(idx, autoplay){
+    var changed = idx !== cur;
+    cur = idx;
+    var c = TRACKS[cur];
+    curDur = c.seconds;
+    tl = buildTL(c);
     $("pNum").textContent = c.num;
     $("pTitle").textContent = c.title;
     $("pKr").textContent = c.kr;
-    if(c.slug === "ch01"){
-      $("pEyebrow").textContent = SAMPLE.eyebrow;
-      live.hidden = false; soon.hidden = true; cueCard.hidden = false;
-      if(!audio.src || audio.src.indexOf("sample_ch01") === -1){
-        audio.src = SAMPLE.src;
-        audio.load();
-      }
-      curDur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : SAMPLE.dur;
-      tDur.textContent = fmt(curDur);
-      setRate(rate);
-    } else {
-      $("pEyebrow").textContent = "Chapter " + c.num + " · Full edition";
-      live.hidden = true; soon.hidden = false; cueCard.hidden = true;
-      pauseAudio();
-    }
+    $("pEyebrow").textContent = c.kind === "bonus" ? "Bonus track · Track 11 of 11" : "Chapter " + c.num + " · Track " + (cur + 1) + " of 11";
+    renderNav();
+    renderCues();
+    tDur.textContent = fmt(curDur);
+    tCur.textContent = "0:00";
+    fill.style.width = "0%"; knob.style.left = "0%";
+    nowLine.textContent = "Ready — press play";
     setStep(null);
+    if(changed || audio.src.indexOf(c.file) === -1){
+      pauseAudio();
+      audio.src = c.file;
+      audio.load();
+      if(changed) window.scrollTo({top:0, behavior:"smooth"});
+    }
+    try{
+      if(location.hash !== c.anchor && !(idx === 0 && (location.hash === "" || location.hash === "#top")) && history && history.replaceState){
+        history.replaceState(null, "", c.anchor);
+      }
+    }catch(e){}
+    setRate(rate);
+    if(autoplay) playAudio();
   }
 
   // ── playback ──
@@ -454,29 +3138,34 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
     steps.forEach(function(li){ li.classList.toggle("act", li.dataset.step === step); });
   }
   function setNow(sec){
-    let idx = 0;
-    for(let i=0; i<TL.length; i++){ if(TL[i].t <= sec + 0.05) idx = i; else break; }
-    const item = TL[idx];
+    if(!tl.length) return;
+    var idx = 0;
+    for(var i=0; i<tl.length; i++){ if(tl[i].t <= sec + 0.05) idx = i; else break; }
+    var item = tl[idx];
     nowLine.textContent = item.text;
     setStep(item.step);
-    // active chip
-    let activeChip = null;
-    document.querySelectorAll(".chip").forEach(function(ch){
-      const t = +ch.dataset.t;
-      const next = +(((Array.from(ch.parentNode.children))[Array.from(ch.parentNode.children).indexOf(ch)+1] || {dataset:{t:999}}).dataset.t);
-      const on = sec + 0.05 >= t && sec + 0.05 < next;
-      ch.classList.toggle("act", on);
-      if(on) activeChip = ch;
-    });
-    if(!activeChip){ document.querySelectorAll(".chip.act").forEach(function(ch){ ch.classList.remove("act"); }); }
+    var chips = allChips(), active = null;
+    for(var k=0; k<chips.length; k++){
+      var ts = +chips[k].dataset.t;
+      var nxt = (k + 1 < chips.length) ? +chips[k+1].dataset.t : Infinity;
+      var on = sec + 0.05 >= ts && sec + 0.05 < nxt;
+      chips[k].classList.toggle("act", on);
+      if(on) active = chips[k];
+    }
+    if(active && active.scrollIntoView && !dragging){
+      // keep active chip visible without moving the page
+      var box = $("cueRows");
+      var br = box.getBoundingClientRect(), ar = active.getBoundingClientRect();
+      if(ar.top < br.top || ar.bottom > window.innerHeight){ active.scrollIntoView({block:"nearest", behavior:"auto"}); }
+    }
   }
   function renderProgress(){
-    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
-    const p = Math.max(0, Math.min(1, (audio.currentTime || 0) / d));
+    var d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
+    var p = Math.max(0, Math.min(1, (audio.currentTime || 0) / d));
     fill.style.width = (p * 100) + "%";
     knob.style.left = (p * 100) + "%";
     tCur.textContent = fmt(audio.currentTime || 0);
-    scrub.setAttribute("aria-valuenow", Math.round(audio.currentTime || 0));
+    scrub.setAttribute("aria-valuenow", Math.round(p * 100));
   }
   function tick(){
     renderProgress();
@@ -492,17 +3181,15 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
     if(playing){ cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
   }
   function playAudio(){
-    if(cur !== "ch01") return;
-    if(!audio.src) audio.src = SAMPLE.src;
-    const pr = audio.play();
+    var pr = audio.play();
     if(pr && pr.catch) pr.catch(function(){ setPlayUI(false); });
   }
   function pauseAudio(){ audio.pause(); setPlayUI(false); }
   function toggle(){ if(audio.paused) playAudio(); else pauseAudio(); }
   function seek(sec, autoplay){
-    if(cur !== "ch01") return;
-    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
-    audio.currentTime = Math.max(0, Math.min(d - 0.05, sec));
+    var d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
+    if(!audio.src) select(cur, false);
+    audio.currentTime = Math.max(0, Math.min(Math.max(0, d - 0.05), sec));
     renderProgress(); setNow(audio.currentTime);
     if(autoplay && audio.paused) playAudio();
   }
@@ -514,35 +3201,70 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
       b.classList.toggle("on", +b.dataset.rate === r);
     });
   }
+  function setRepeat(mode){
+    repeatMode = mode;
+    repeatBtns.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", b.dataset.mode === mode);
+    });
+  }
+  function nextTrack(autoplay){
+    var n = (cur + 1) % TRACKS.length;
+    select(n, autoplay);
+  }
 
   playBtn.addEventListener("click", toggle);
   $("b5").addEventListener("click", function(){ seek((audio.currentTime || 0) - 5, false); });
   $("f5").addEventListener("click", function(){ seek((audio.currentTime || 0) + 5, false); });
   $("introLink").addEventListener("click", function(){ seek(0, true); });
   speedBtns.addEventListener("click", function(ev){
-    const b = ev.target.closest("button[data-rate]");
+    var b = ev.target.closest("button[data-rate]");
     if(b) setRate(+b.dataset.rate);
+  });
+  repeatBtns.addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-mode]");
+    if(b) setRepeat(b.dataset.mode);
+  });
+  $("trackStrip").addEventListener("click", function(ev){
+    var a = ev.target.closest("a[data-slug]");
+    if(!a) return;
+    var i = trackBySlug(a.dataset.slug);
+    if(i < 0) return;
+    ev.preventDefault();
+    if(i === cur) select(i, false); else select(i, true);
+  });
+  $("chapList").addEventListener("click", function(ev){
+    var a = ev.target.closest("a[data-slug]");
+    if(!a) return;
+    var i = trackBySlug(a.dataset.slug);
+    if(i < 0) return;
+    ev.preventDefault();
+    if(i === cur) select(i, false); else select(i, true);
+  });
+  $("cueRows").addEventListener("click", function(ev){
+    var b = ev.target.closest(".chip");
+    if(!b) return;
+    seek(+b.dataset.t, true);
   });
 
   // scrub: tap or drag
   function scrubTo(ev){
-    const rect = scrub.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
-    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
+    var rect = scrub.getBoundingClientRect();
+    var x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+    var d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
     return x * d;
   }
   scrub.addEventListener("pointerdown", function(ev){
-    if(cur !== "ch01") return;
-    dragging = true; scrub.setPointerCapture(ev.pointerId);
-    const s = scrubTo(ev); audio.currentTime = s; renderProgress(); setNow(s);
+    dragging = true;
+    try{ scrub.setPointerCapture(ev.pointerId); }catch(e){}
+    var s = scrubTo(ev); if(audio.src) audio.currentTime = s; renderProgress(); setNow(s);
   });
   scrub.addEventListener("pointermove", function(ev){
     if(!dragging) return;
-    const s = scrubTo(ev); audio.currentTime = s; renderProgress(); setNow(s);
+    var s = scrubTo(ev); if(audio.src) audio.currentTime = s; renderProgress(); setNow(s);
   });
   scrub.addEventListener("pointerup", function(ev){
     dragging = false;
-    if(cur === "ch01" && audio.paused) playAudio();
+    if(audio.paused) playAudio();
   });
   scrub.addEventListener("keydown", function(ev){
     if(ev.key === "ArrowRight"){ seek((audio.currentTime || 0) + 2, false); ev.preventDefault(); }
@@ -551,37 +3273,30 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
   });
 
   audio.addEventListener("loadedmetadata", function(){
-    if(cur === "ch01" && isFinite(audio.duration)){
-      curDur = audio.duration; tDur.textContent = fmt(curDur);
+    if(isFinite(audio.duration) && audio.duration > 0){
+      curDur = audio.duration;
+      TRACKS[cur].seconds = audio.duration;
+      tDur.textContent = fmt(curDur);
     }
   });
   audio.addEventListener("play", function(){ setPlayUI(true); });
   audio.addEventListener("pause", function(){ setPlayUI(false); renderProgress(); });
-  audio.addEventListener("ended", function(){ setPlayUI(false); renderProgress(); setNow(curDur); });
-  audio.addEventListener("timeupdate", function(){ if(audio.paused) { renderProgress(); } });
-
-  // ── voice test clips ──
-  const vAudios = [];
-  document.querySelectorAll(".vrow").forEach(function(row){
-    const a = new Audio();
-    a.preload = "none";
-    a.src = row.dataset.src;
-    const btn = row.querySelector(".vplay");
-    btn.addEventListener("click", function(){
-      const playing = !a.paused;
-      vAudios.forEach(function(v){ v.audio.pause(); v.btn.textContent = "▶"; v.btn.classList.remove("playing"); });
-      if(!playing){
-        a.currentTime = 0;
-        a.play().then(function(){ btn.textContent = "❚❚"; btn.classList.add("playing"); })
-          .catch(function(){ btn.textContent = "▶"; });
-      }
-    });
-    a.addEventListener("ended", function(){ btn.textContent = "▶"; btn.classList.remove("playing"); });
-    vAudios.push({audio:a, btn:btn});
+  audio.addEventListener("ended", function(){
+    setPlayUI(false); renderProgress();
+    if(repeatMode === "one"){
+      audio.currentTime = 0; playAudio();
+    } else if(repeatMode === "all"){
+      nextTrack(true);
+    } else {
+      setNow(curDur);
+    }
+  });
+  audio.addEventListener("timeupdate", function(){ if(audio.paused){ renderProgress(); } });
+  audio.addEventListener("error", function(){
+    if(audio.src){ nowLine.textContent = "Track could not load — check your connection and tap play again."; }
   });
 
   window.addEventListener("hashchange", route);
-  renderCues();
   route();
 })();
 </script>

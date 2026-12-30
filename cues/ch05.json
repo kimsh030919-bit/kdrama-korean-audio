@@ -1,0 +1,1517 @@
+{
+ "slug": "ch05",
+ "anchor": "#ch05",
+ "num": "05",
+ "title": "Food & Hangouts",
+ "kr": "먹방 · 약속",
+ "kind": "chapter",
+ "file": "audio/ch05.mp3",
+ "total_seconds": 211.385,
+ "mp3_seconds": 211.385,
+ "mp3_bytes": 2538064,
+ "sample_rate_hz": 44100,
+ "channels": 1,
+ "bitrate_kbps": 96,
+ "voice": "ko-kr-assistant-3",
+ "intro_voice": "Aoede",
+ "intro_text": "Chapter Five. Listen carefully, repeat out loud, and write each expression three times.",
+ "rule": {
+  "speeds": [
+   0.78,
+   0.88,
+   1.0
+  ],
+  "gap_factor": 1.45,
+  "gap_min_rounds_1_2": 2.8,
+  "gap_min_round_3": 3.2,
+  "pause_after_intro": 1.0,
+  "pause_between_items": 1.2
+ },
+ "items": [
+  {
+   "i": 1,
+   "ko": "배고파",
+   "ro": "bae-go-pa",
+   "en": "I'm starving.",
+   "ens": "“I'm starving.”",
+   "t": [
+    7.23,
+    11.257,
+    15.146
+   ],
+   "gap": [
+    8.457,
+    12.346
+   ],
+   "write": 16.119,
+   "durs": [
+    1.227,
+    1.088,
+    0.973
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 19.318
+  },
+  {
+   "i": 2,
+   "ko": "땡긴다",
+   "ro": "tteng-gin-da",
+   "en": "I'm craving it.",
+   "ens": "“I'm craving it. / Sounds so good.”",
+   "t": [
+    20.668,
+    25.013,
+    29.18
+   ],
+   "gap": [
+    22.213,
+    26.38
+   ],
+   "write": 30.39,
+   "durs": [
+    1.545,
+    1.367,
+    1.21
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 33.59
+  },
+  {
+   "i": 3,
+   "ko": "한 입만",
+   "ro": "han ip-man",
+   "en": "Just one bite!",
+   "ens": "“Just one bite! / One bite, please.”",
+   "t": [
+    34.94,
+    39.487,
+    43.84
+   ],
+   "gap": [
+    36.687,
+    41.04
+   ],
+   "write": 45.21,
+   "durs": [
+    1.747,
+    1.554,
+    1.37
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 48.41
+  },
+  {
+   "i": 4,
+   "ko": "먹고 가",
+   "ro": "meok-go ga",
+   "en": "Stay and eat before you leave.",
+   "ens": "“Stay and eat before you leave.”",
+   "t": [
+    49.76,
+    53.577,
+    57.28
+   ],
+   "gap": [
+    50.777,
+    54.48
+   ],
+   "write": 58.09,
+   "durs": [
+    1.017,
+    0.903,
+    0.81
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 61.29
+  },
+  {
+   "i": 5,
+   "ko": "배부르다",
+   "ro": "bae-bu-reu-da",
+   "en": "I'm stuffed.",
+   "ens": "“I'm stuffed. / So full.”",
+   "t": [
+    62.64,
+    66.567,
+    70.356
+   ],
+   "gap": [
+    63.767,
+    67.556
+   ],
+   "write": 71.246,
+   "durs": [
+    1.127,
+    0.989,
+    0.89
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 74.446
+  },
+  {
+   "i": 6,
+   "ko": "쫄깃하다",
+   "ro": "jjol-ggit-ha-da",
+   "en": "So chewy and springy.",
+   "ens": "“So chewy and springy.”",
+   "t": [
+    75.796,
+    79.724,
+    83.523
+   ],
+   "gap": [
+    76.924,
+    80.723
+   ],
+   "write": 84.413,
+   "durs": [
+    1.128,
+    0.999,
+    0.89
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 87.613
+  },
+  {
+   "i": 7,
+   "ko": "여기 맛집이야",
+   "ro": "yeo-gi mat-jib-i-ya",
+   "en": "This place is famous for its food.",
+   "ens": "“This place is famous for its food.”",
+   "t": [
+    88.963,
+    93.116,
+    97.116
+   ],
+   "gap": [
+    90.316,
+    94.316
+   ],
+   "write": 98.186,
+   "durs": [
+    1.353,
+    1.2,
+    1.07
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 101.386
+  },
+  {
+   "i": 8,
+   "ko": "개운하다",
+   "ro": "gae-un-ha-da",
+   "en": "So light and refreshed.",
+   "ens": "“So light and refreshed.”",
+   "t": [
+    102.736,
+    107.673,
+    112.267
+   ],
+   "gap": [
+    104.753,
+    109.467
+   ],
+   "write": 113.857,
+   "durs": [
+    2.017,
+    1.794,
+    1.59
+   ],
+   "gaps": [
+    2.92,
+    2.8,
+    3.2
+   ],
+   "end": 117.057
+  },
+  {
+   "i": 9,
+   "ko": "살 것 같아",
+   "ro": "sal geot ga-ta",
+   "en": "I'm going to gain weight.",
+   "ens": "“I'm going to gain weight. / This is going straight to…”",
+   "t": [
+    118.407,
+    122.281,
+    126.031
+   ],
+   "gap": [
+    119.481,
+    123.231
+   ],
+   "write": 126.886,
+   "durs": [
+    1.074,
+    0.95,
+    0.855
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 130.086
+  },
+  {
+   "i": 10,
+   "ko": "야식",
+   "ro": "ya-sik",
+   "en": "Late-night snack (run).",
+   "ens": "“Late-night snack (run).”",
+   "t": [
+    131.436,
+    134.899,
+    138.286
+   ],
+   "gap": [
+    132.099,
+    135.486
+   ],
+   "write": 138.816,
+   "durs": [
+    0.662,
+    0.587,
+    0.53
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 142.016
+  },
+  {
+   "i": 11,
+   "ko": "배달시켜",
+   "ro": "bae-dal-sik-yeo",
+   "en": "Let's order in.",
+   "ens": "“Let's order in.”",
+   "t": [
+    143.366,
+    146.931,
+    150.413
+   ],
+   "gap": [
+    144.131,
+    147.613
+   ],
+   "write": 151.023,
+   "durs": [
+    0.765,
+    0.682,
+    0.61
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 154.223
+  },
+  {
+   "i": 12,
+   "ko": "한상 차렸다",
+   "ro": "han-sang cha-ryeot-da",
+   "en": "(Someone) spread out a whole feast.",
+   "ens": "“(Someone) spread out a whole feast.”",
+   "t": [
+    155.573,
+    159.919,
+    164.086
+   ],
+   "gap": [
+    157.119,
+    161.286
+   ],
+   "write": 165.306,
+   "durs": [
+    1.546,
+    1.366,
+    1.22
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 168.506
+  },
+  {
+   "i": 13,
+   "ko": "치맥",
+   "ro": "chi-maek",
+   "en": "Chicken and beer night.",
+   "ens": "“Chicken and beer night.”",
+   "t": [
+    169.856,
+    173.15,
+    176.389
+   ],
+   "gap": [
+    170.35,
+    173.589
+   ],
+   "write": 176.789,
+   "durs": [
+    0.494,
+    0.439,
+    0.4
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 179.989
+  },
+  {
+   "i": 14,
+   "ko": "배 터지게",
+   "ro": "bae teo-ji-ge",
+   "en": "Until I'm about to pop.",
+   "ens": "“Until I'm about to pop. / Eat till we drop.”",
+   "t": [
+    181.339,
+    185.187,
+    188.922
+   ],
+   "gap": [
+    182.387,
+    186.122
+   ],
+   "write": 189.752,
+   "durs": [
+    1.049,
+    0.934,
+    0.83
+   ],
+   "gaps": [
+    2.8,
+    2.8,
+    3.2
+   ],
+   "end": 192.952
+  },
+  {
+   "i": 15,
+   "ko": "다이어트는 내일부터",
+   "ro": "da-i-eo-teu-neun nae-il-bu-teo",
+   "en": "Diet starts tomorrow.",
+   "ens": "“Diet starts tomorrow.”",
+   "t": [
+    194.302,
+    200.319,
+    205.655
+   ],
+   "gap": [
+    196.759,
+    202.495
+   ],
+   "write": 207.585,
+   "durs": [
+    2.457,
+    2.176,
+    1.93
+   ],
+   "gaps": [
+    3.56,
+    3.16,
+    3.2
+   ],
+   "end": 210.785
+  }
+ ],
+ "timeline": [
+  {
+   "kind": "intro",
+   "start": 0.0,
+   "dur": 6.08,
+   "note": "English intro · Aoede",
+   "text": "Chapter Five. Listen carefully, repeat out loud, and write each expression three times."
+  },
+  {
+   "kind": "pause",
+   "start": 6.08,
+   "dur": 1.0,
+   "note": "breath before first item"
+  },
+  {
+   "kind": "chime",
+   "start": 7.08,
+   "dur": 0.15,
+   "note": "bell before item 01",
+   "item": 1
+  },
+  {
+   "kind": "speech",
+   "start": 7.23,
+   "dur": 1.227,
+   "note": "item 01 「배고파」 round 1 · 0.78x · 1.23s",
+   "item": 1,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "배고파"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 8.457,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 1,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 11.257,
+   "dur": 1.088,
+   "note": "item 01 「배고파」 round 2 · 0.88x · 1.09s",
+   "item": 1,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "배고파"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 12.346,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 1,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 15.146,
+   "dur": 0.973,
+   "note": "item 01 「배고파」 round 3 · 1.00x · 0.97s",
+   "item": 1,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "배고파"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 16.118,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 1,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 19.318,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 20.518,
+   "dur": 0.15,
+   "note": "bell before item 02",
+   "item": 2
+  },
+  {
+   "kind": "speech",
+   "start": 20.668,
+   "dur": 1.545,
+   "note": "item 02 「땡긴다」 round 1 · 0.78x · 1.54s",
+   "item": 2,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "땡긴다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 22.213,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 2,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 25.013,
+   "dur": 1.367,
+   "note": "item 02 「땡긴다」 round 2 · 0.88x · 1.37s",
+   "item": 2,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "땡긴다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 26.38,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 2,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 29.18,
+   "dur": 1.21,
+   "note": "item 02 「땡긴다」 round 3 · 1.00x · 1.21s",
+   "item": 2,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "땡긴다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 30.39,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 2,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 33.59,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 34.79,
+   "dur": 0.15,
+   "note": "bell before item 03",
+   "item": 3
+  },
+  {
+   "kind": "speech",
+   "start": 34.94,
+   "dur": 1.747,
+   "note": "item 03 「한 입만」 round 1 · 0.78x · 1.75s",
+   "item": 3,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "한 입만"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 36.687,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 3,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 39.487,
+   "dur": 1.554,
+   "note": "item 03 「한 입만」 round 2 · 0.88x · 1.55s",
+   "item": 3,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "한 입만"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 41.04,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 3,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 43.84,
+   "dur": 1.37,
+   "note": "item 03 「한 입만」 round 3 · 1.00x · 1.37s",
+   "item": 3,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "한 입만"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 45.21,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 3,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 48.41,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 49.61,
+   "dur": 0.15,
+   "note": "bell before item 04",
+   "item": 4
+  },
+  {
+   "kind": "speech",
+   "start": 49.76,
+   "dur": 1.017,
+   "note": "item 04 「먹고 가」 round 1 · 0.78x · 1.02s",
+   "item": 4,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "먹고 가"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 50.777,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 4,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 53.577,
+   "dur": 0.903,
+   "note": "item 04 「먹고 가」 round 2 · 0.88x · 0.90s",
+   "item": 4,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "먹고 가"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 54.48,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 4,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 57.28,
+   "dur": 0.81,
+   "note": "item 04 「먹고 가」 round 3 · 1.00x · 0.81s",
+   "item": 4,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "먹고 가"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 58.09,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 4,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 61.29,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 62.49,
+   "dur": 0.15,
+   "note": "bell before item 05",
+   "item": 5
+  },
+  {
+   "kind": "speech",
+   "start": 62.64,
+   "dur": 1.127,
+   "note": "item 05 「배부르다」 round 1 · 0.78x · 1.13s",
+   "item": 5,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "배부르다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 63.767,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 5,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 66.567,
+   "dur": 0.989,
+   "note": "item 05 「배부르다」 round 2 · 0.88x · 0.99s",
+   "item": 5,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "배부르다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 67.556,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 5,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 70.356,
+   "dur": 0.89,
+   "note": "item 05 「배부르다」 round 3 · 1.00x · 0.89s",
+   "item": 5,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "배부르다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 71.246,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 5,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 74.446,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 75.646,
+   "dur": 0.15,
+   "note": "bell before item 06",
+   "item": 6
+  },
+  {
+   "kind": "speech",
+   "start": 75.796,
+   "dur": 1.128,
+   "note": "item 06 「쫄깃하다」 round 1 · 0.78x · 1.13s",
+   "item": 6,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "쫄깃하다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 76.924,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 6,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 79.724,
+   "dur": 0.999,
+   "note": "item 06 「쫄깃하다」 round 2 · 0.88x · 1.00s",
+   "item": 6,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "쫄깃하다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 80.723,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 6,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 83.523,
+   "dur": 0.89,
+   "note": "item 06 「쫄깃하다」 round 3 · 1.00x · 0.89s",
+   "item": 6,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "쫄깃하다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 84.413,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 6,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 87.613,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 88.813,
+   "dur": 0.15,
+   "note": "bell before item 07",
+   "item": 7
+  },
+  {
+   "kind": "speech",
+   "start": 88.963,
+   "dur": 1.353,
+   "note": "item 07 「여기 맛집이야」 round 1 · 0.78x · 1.35s",
+   "item": 7,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "여기 맛집이야"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 90.316,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 7,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 93.116,
+   "dur": 1.2,
+   "note": "item 07 「여기 맛집이야」 round 2 · 0.88x · 1.20s",
+   "item": 7,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "여기 맛집이야"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 94.316,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 7,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 97.116,
+   "dur": 1.07,
+   "note": "item 07 「여기 맛집이야」 round 3 · 1.00x · 1.07s",
+   "item": 7,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "여기 맛집이야"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 98.186,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 7,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 101.386,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 102.586,
+   "dur": 0.15,
+   "note": "bell before item 08",
+   "item": 8
+  },
+  {
+   "kind": "speech",
+   "start": 102.736,
+   "dur": 2.017,
+   "note": "item 08 「개운하다」 round 1 · 0.78x · 2.02s",
+   "item": 8,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "개운하다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 104.753,
+   "dur": 2.92,
+   "note": "repeat aloud after round 1 · 2.92s (min 2.8s)",
+   "item": 8,
+   "round": 1,
+   "gap": 2.92
+  },
+  {
+   "kind": "speech",
+   "start": 107.673,
+   "dur": 1.794,
+   "note": "item 08 「개운하다」 round 2 · 0.88x · 1.79s",
+   "item": 8,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "개운하다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 109.467,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 8,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 112.267,
+   "dur": 1.59,
+   "note": "item 08 「개운하다」 round 3 · 1.00x · 1.59s",
+   "item": 8,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "개운하다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 113.857,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 8,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 117.057,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 118.257,
+   "dur": 0.15,
+   "note": "bell before item 09",
+   "item": 9
+  },
+  {
+   "kind": "speech",
+   "start": 118.407,
+   "dur": 1.074,
+   "note": "item 09 「살 것 같아」 round 1 · 0.78x · 1.07s",
+   "item": 9,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "살 것 같아"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 119.481,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 9,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 122.281,
+   "dur": 0.95,
+   "note": "item 09 「살 것 같아」 round 2 · 0.88x · 0.95s",
+   "item": 9,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "살 것 같아"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 123.231,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 9,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 126.031,
+   "dur": 0.855,
+   "note": "item 09 「살 것 같아」 round 3 · 1.00x · 0.86s",
+   "item": 9,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "살 것 같아"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 126.886,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 9,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 130.086,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 131.286,
+   "dur": 0.15,
+   "note": "bell before item 10",
+   "item": 10
+  },
+  {
+   "kind": "speech",
+   "start": 131.436,
+   "dur": 0.662,
+   "note": "item 10 「야식」 round 1 · 0.78x · 0.66s",
+   "item": 10,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "야식"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 132.099,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 10,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 134.899,
+   "dur": 0.587,
+   "note": "item 10 「야식」 round 2 · 0.88x · 0.59s",
+   "item": 10,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "야식"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 135.486,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 10,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 138.286,
+   "dur": 0.53,
+   "note": "item 10 「야식」 round 3 · 1.00x · 0.53s",
+   "item": 10,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "야식"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 138.816,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 10,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 142.016,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 143.216,
+   "dur": 0.15,
+   "note": "bell before item 11",
+   "item": 11
+  },
+  {
+   "kind": "speech",
+   "start": 143.366,
+   "dur": 0.765,
+   "note": "item 11 「배달시켜」 round 1 · 0.78x · 0.76s",
+   "item": 11,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "배달시켜"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 144.131,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 11,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 146.931,
+   "dur": 0.682,
+   "note": "item 11 「배달시켜」 round 2 · 0.88x · 0.68s",
+   "item": 11,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "배달시켜"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 147.613,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 11,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 150.413,
+   "dur": 0.61,
+   "note": "item 11 「배달시켜」 round 3 · 1.00x · 0.61s",
+   "item": 11,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "배달시켜"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 151.023,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 11,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 154.223,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 155.423,
+   "dur": 0.15,
+   "note": "bell before item 12",
+   "item": 12
+  },
+  {
+   "kind": "speech",
+   "start": 155.573,
+   "dur": 1.546,
+   "note": "item 12 「한상 차렸다」 round 1 · 0.78x · 1.55s",
+   "item": 12,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "한상 차렸다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 157.119,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 12,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 159.919,
+   "dur": 1.366,
+   "note": "item 12 「한상 차렸다」 round 2 · 0.88x · 1.37s",
+   "item": 12,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "한상 차렸다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 161.286,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 12,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 164.086,
+   "dur": 1.22,
+   "note": "item 12 「한상 차렸다」 round 3 · 1.00x · 1.22s",
+   "item": 12,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "한상 차렸다"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 165.306,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 12,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 168.506,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 169.706,
+   "dur": 0.15,
+   "note": "bell before item 13",
+   "item": 13
+  },
+  {
+   "kind": "speech",
+   "start": 169.856,
+   "dur": 0.494,
+   "note": "item 13 「치맥」 round 1 · 0.78x · 0.49s",
+   "item": 13,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "치맥"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 170.35,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 13,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 173.15,
+   "dur": 0.439,
+   "note": "item 13 「치맥」 round 2 · 0.88x · 0.44s",
+   "item": 13,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "치맥"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 173.589,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 13,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 176.389,
+   "dur": 0.4,
+   "note": "item 13 「치맥」 round 3 · 1.00x · 0.40s",
+   "item": 13,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "치맥"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 176.789,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 13,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 179.989,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 181.189,
+   "dur": 0.15,
+   "note": "bell before item 14",
+   "item": 14
+  },
+  {
+   "kind": "speech",
+   "start": 181.339,
+   "dur": 1.049,
+   "note": "item 14 「배 터지게」 round 1 · 0.78x · 1.05s",
+   "item": 14,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "배 터지게"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 182.387,
+   "dur": 2.8,
+   "note": "repeat aloud after round 1 · 2.80s (min 2.8s)",
+   "item": 14,
+   "round": 1,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 185.187,
+   "dur": 0.934,
+   "note": "item 14 「배 터지게」 round 2 · 0.88x · 0.93s",
+   "item": 14,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "배 터지게"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 186.122,
+   "dur": 2.8,
+   "note": "repeat aloud after round 2 · 2.80s (min 2.8s)",
+   "item": 14,
+   "round": 2,
+   "gap": 2.8
+  },
+  {
+   "kind": "speech",
+   "start": 188.922,
+   "dur": 0.83,
+   "note": "item 14 「배 터지게」 round 3 · 1.00x · 0.83s",
+   "item": 14,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "배 터지게"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 189.752,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 14,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "pause",
+   "start": 192.952,
+   "dur": 1.2,
+   "note": "between items"
+  },
+  {
+   "kind": "chime",
+   "start": 194.152,
+   "dur": 0.15,
+   "note": "bell before item 15",
+   "item": 15
+  },
+  {
+   "kind": "speech",
+   "start": 194.302,
+   "dur": 2.457,
+   "note": "item 15 「다이어트는 내일부터」 round 1 · 0.78x · 2.46s",
+   "item": 15,
+   "round": 1,
+   "speed": 0.78,
+   "ko": "다이어트는 내일부터"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 196.759,
+   "dur": 3.56,
+   "note": "repeat aloud after round 1 · 3.56s (min 2.8s)",
+   "item": 15,
+   "round": 1,
+   "gap": 3.56
+  },
+  {
+   "kind": "speech",
+   "start": 200.319,
+   "dur": 2.176,
+   "note": "item 15 「다이어트는 내일부터」 round 2 · 0.88x · 2.18s",
+   "item": 15,
+   "round": 2,
+   "speed": 0.88,
+   "ko": "다이어트는 내일부터"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 202.495,
+   "dur": 3.16,
+   "note": "repeat aloud after round 2 · 3.16s (min 2.8s)",
+   "item": 15,
+   "round": 2,
+   "gap": 3.16
+  },
+  {
+   "kind": "speech",
+   "start": 205.655,
+   "dur": 1.93,
+   "note": "item 15 「다이어트는 내일부터」 round 3 · 1.00x · 1.93s",
+   "item": 15,
+   "round": 3,
+   "speed": 1.0,
+   "ko": "다이어트는 내일부터"
+  },
+  {
+   "kind": "shadow_gap",
+   "start": 207.585,
+   "dur": 3.2,
+   "note": "repeat aloud after round 3 · 3.20s (min 3.2s)",
+   "item": 15,
+   "round": 3,
+   "gap": 3.2
+  },
+  {
+   "kind": "tail",
+   "start": 210.785,
+   "dur": 0.6,
+   "note": "track end"
+  }
+ ]
+}
