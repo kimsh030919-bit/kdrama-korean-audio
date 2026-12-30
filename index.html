@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#571E29">
+<title>K-Drama &amp; Variety Real Korean · Audio Companion</title>
+<meta name="description" content="Free audio companion for K-Drama & Variety Real Korean (Book 01). Scan, tap, listen — standard Korean pronunciation, three speeds, shadowing gaps. No app, no sign-up, no ads.">
+<!--
+  Book 01 · QR Audio Companion — prototype build (2026)
+  Live site: https://kimsh030919-bit.github.io/kdrama-korean-audio/
+  Routes: #top (hub) · #ch01 … #ch10 · #slang
+  This prototype ships Ch.01's sample track (expressions 01–03 of 15).
+  Everything is self-contained: no external fonts, scripts, trackers or ads.
+-->
+<style>
+:root{
+  --paper:#FAF5EA; --paper-2:#F3EBDA; --card:#FFFBF2; --ink:#25231F; --ink-2:#4B463D;
+  --muted:#7B7364; --faint:#A59B87; --rule:#D9CFB8; --rule-2:#E7DFCC;
+  --burgundy:#7B2E3B; --burgundy-d:#571E29; --coral:#CE5F41; --coral-bg:#F6E0D4;
+  --teal:#215C58; --teal-bg:#DCE9E3; --gold:#B8862F;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --shadow:0 10px 30px rgba(37,35,31,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); color:var(--ink); background:#E7DDC9;
+  -webkit-font-smoothing:antialiased; line-height:1.45;
+}
+.app{max-width:480px; margin:0 auto; min-height:100vh; background:var(--paper); box-shadow:var(--shadow); position:relative; overflow:hidden}
+
+/* ───────── hero ───────── */
+.hero{background:linear-gradient(155deg,#7B2E3B 0%,#571E29 100%); color:var(--paper); padding:20px 18px 22px; position:relative; overflow:hidden}
+.hero::after{content:"대박"; position:absolute; right:-10px; bottom:-26px; font-family:var(--serif); font-weight:700; font-size:118px; color:rgba(250,245,234,.06); letter-spacing:-4px; pointer-events:none}
+.hero-top{display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:9.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:#EBCFC3}
+.badge{background:rgba(250,245,234,.14); border:1px solid rgba(250,245,234,.35); color:#FAF5EA; padding:4px 8px; border-radius:99px; font-size:9px; letter-spacing:.12em; white-space:nowrap}
+.hero h1{font-family:var(--serif); font-weight:700; font-size:27px; line-height:1.08; letter-spacing:-.01em; margin-top:12px; color:#FFF8EC}
+.hero p.sub{margin-top:8px; font-size:13px; color:#F1DDD2; max-width:330px}
+.hero .lang{margin-top:12px; display:flex; gap:6px; flex-wrap:wrap}
+.hero .lang span{font-size:10.5px; background:rgba(0,0,0,.16); border-radius:4px; padding:3px 7px; color:#F6E4DA; letter-spacing:.02em}
+
+/* ───────── layout ───────── */
+main{padding:14px 14px 8px; display:flex; flex-direction:column; gap:14px}
+.card{background:var(--card); border:1px solid var(--rule); border-radius:16px; padding:16px; box-shadow:0 1px 0 rgba(37,35,31,.03)}
+.card-h{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px}
+.card-h h3{font-family:var(--serif); font-size:18.5px; font-weight:700; letter-spacing:-.01em}
+.card-h span{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--faint)}
+.eyebrow{font-size:10px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:var(--burgundy)}
+
+/* ───────── player card ───────── */
+.player{padding:16px 16px 14px}
+.now-head{display:flex; gap:12px; align-items:flex-start}
+.bignum{font-family:var(--serif); font-weight:700; font-size:46px; line-height:.86; color:var(--burgundy); letter-spacing:-.03em; min-width:54px}
+.now-meta{min-width:0; padding-top:2px}
+.now-meta h2{font-family:var(--serif); font-size:20px; line-height:1.1; font-weight:700; letter-spacing:-.01em; margin-top:3px}
+.now-meta .kr{font-size:12.5px; color:var(--burgundy); font-weight:600; margin-top:3px}
+
+.steps{list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:14px 0 12px}
+.steps li{position:relative; border:1px solid var(--rule); border-radius:11px; background:var(--paper); padding:9px 8px 8px; text-align:center; transition:all .25s}
+.steps li .ico{display:flex; justify-content:center; height:26px; margin-bottom:3px; color:var(--burgundy)}
+.steps li .ico svg{height:24px; width:24px}
+.steps li b{display:block; font-size:10.5px; letter-spacing:.13em; font-weight:800; color:var(--ink)}
+.steps li small{display:block; font-size:9.5px; line-height:1.28; color:var(--muted); margin-top:2px}
+.steps li.act{background:var(--burgundy); border-color:var(--burgundy); transform:translateY(-1px); box-shadow:0 4px 12px rgba(123,46,59,.25)}
+.steps li.act .ico,.steps li.act b{color:#FFF8EC}
+.steps li.act small{color:#F1D9CE}
+
+.nowline{display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--ink-2); min-height:22px; margin-bottom:6px}
+.nowline .dot{width:7px; height:7px; border-radius:50%; background:var(--coral); flex:none}
+.playing .nowline .dot{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.8)}}
+
+.scrub{position:relative; height:26px; cursor:pointer; touch-action:none}
+.scrub::before{content:""; position:absolute; left:0; right:0; top:11px; height:4px; border-radius:2px; background:var(--rule-2)}
+.scrub-fill{position:absolute; left:0; top:11px; height:4px; border-radius:2px; background:var(--burgundy); width:0}
+.scrub-knob{position:absolute; top:5px; left:0; width:16px; height:16px; border-radius:50%; background:#FFF8EC; border:2.5px solid var(--burgundy); box-shadow:0 1px 4px rgba(0,0,0,.2); transform:translateX(-50%); pointer-events:none}
+.times{display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); font-variant-numeric:tabular-nums; margin-top:-3px}
+
+.controls{display:flex; align-items:center; justify-content:center; gap:22px; margin:10px 0 12px}
+.ctl{border:1px solid var(--rule); background:var(--paper); color:var(--ink); border-radius:50%; width:46px; height:46px; font-size:12.5px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:var(--sans); transition:transform .1s, background .15s}
+.ctl:active{transform:scale(.94)}
+.ctl.small span{font-size:9px; margin-left:1px}
+.ctl.play{width:64px; height:64px; background:var(--burgundy); border-color:var(--burgundy); color:#FFF8EC; box-shadow:0 6px 16px rgba(123,46,59,.32)}
+.ctl.play svg{width:24px; height:24px; margin-left:2px}
+.ctl.play.paused-state svg{margin-left:3px}
+
+.speed{display:flex; align-items:center; gap:10px; border-top:1px dashed var(--rule); padding-top:12px}
+.slabel{font-size:10px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; color:var(--faint); flex:none}
+.speed-btns{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; flex:1}
+.speed-btns button{border:1px solid var(--rule); background:var(--paper); border-radius:9px; padding:8px 0; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; font-family:var(--sans)}
+.speed-btns button.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.speed-hint{font-size:11px; line-height:1.4; color:var(--muted); margin-top:9px}
+.speed-hint b{color:var(--burgundy)}
+
+.soon-box{background:var(--paper); border:1px dashed var(--rule); border-radius:12px; padding:14px; text-align:center; margin-top:12px}
+.soon-t{font-family:var(--serif); font-weight:700; font-size:17px; color:var(--burgundy)}
+.soon-box p{font-size:12.5px; color:var(--ink-2); margin:5px 0 11px; line-height:1.5}
+.btn-go{display:inline-block; background:var(--burgundy); color:#FFF8EC; text-decoration:none; font-weight:700; font-size:12.5px; padding:9px 16px; border-radius:99px}
+
+/* ───────── cue list ───────── */
+.cue-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--rule-2)}
+.cue-row:first-child{border-top:0; padding-top:2px}
+.cue-n{font-family:var(--serif); font-weight:700; color:var(--coral); font-size:15px; min-width:20px}
+.cue-mid{flex:1; min-width:0}
+.cue-k{font-size:17px; font-weight:700; letter-spacing:-.01em; line-height:1.15}
+.cue-k small{font-size:10.5px; color:var(--faint); font-weight:600; margin-left:5px; letter-spacing:.02em}
+.cue-e{font-size:11px; color:var(--muted); line-height:1.25; margin-top:1px}
+.cue-chips{display:flex; gap:4px; flex:none}
+.chip{border:1px solid var(--rule); background:var(--paper); border-radius:8px; padding:5px 5px 4px; font-size:10px; font-weight:700; color:var(--ink-2); cursor:pointer; font-variant-numeric:tabular-nums; line-height:1.1; text-align:center; min-width:42px; font-family:var(--sans)}
+.chip i{display:block; font-style:normal; font-size:8.5px; color:var(--faint); font-weight:600; margin-top:1px}
+.chip.act{background:var(--teal-bg); border-color:var(--teal); color:var(--teal)}
+.chip.act i{color:var(--teal)}
+.intro-link{border:0; background:none; color:var(--burgundy); font-size:11.5px; font-weight:700; cursor:pointer; padding:0; margin-bottom:6px; text-decoration:underline; text-underline-offset:2px; font-family:var(--sans)}
+
+/* ───────── chapters ───────── */
+.chap-list{display:flex; flex-direction:column}
+.chap{display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; padding:9px 8px; margin:0 -8px; border-radius:10px; transition:background .15s}
+.chap + .chap{border-top:1px solid var(--rule-2)}
+.chap:hover{background:var(--paper)}
+.chap .cnum{font-family:var(--serif); font-weight:700; font-size:17px; color:var(--coral); min-width:24px}
+.chap .cmid{flex:1; min-width:0}
+.chap .ct{font-family:var(--serif); font-weight:700; font-size:15px; line-height:1.15; letter-spacing:-.01em}
+.chap .ckr{font-size:11px; color:var(--muted)}
+.chap .cst{font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; color:var(--faint); white-space:nowrap}
+.chap.ready .cst{color:var(--teal); background:var(--teal-bg); padding:3px 7px; border-radius:99px}
+.chap.on{background:var(--paper-2); box-shadow:inset 3px 0 0 var(--burgundy)}
+.chap.on .ct{color:var(--burgundy)}
+
+/* ───────── guide ───────── */
+.guide p.g-lede{font-size:13px; color:var(--ink-2); line-height:1.55}
+.guide ol.g-steps{list-style:none; margin:12px 0 4px}
+.guide ol.g-steps li{display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--rule-2)}
+.guide .gn{flex:none; width:24px; height:24px; border-radius:50%; background:var(--burgundy); color:#FFF8EC; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px}
+.guide .gn.r{background:var(--teal)} .guide .gn.w{background:var(--coral)}
+.guide .gt{font-size:12.5px; color:var(--ink-2); line-height:1.5}
+.guide .gt b{color:var(--ink); letter-spacing:.06em}
+.tip-box{margin-top:10px; background:var(--paper); border-left:3px solid var(--coral); border-radius:0 10px 10px 0; padding:10px 12px}
+.tip-box h4{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--burgundy); margin-bottom:4px}
+.tip-box ul{list-style:none}
+.tip-box li{font-size:12px; color:var(--ink-2); line-height:1.48; padding:2.5px 0 2.5px 13px; position:relative}
+.tip-box li::before{content:"→"; position:absolute; left:0; color:var(--coral); font-weight:700}
+.tip-box kbd{font-family:var(--sans); font-weight:700; background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:0 4px; font-size:11px; color:var(--ink)}
+.proto-note{margin-top:10px; font-size:11px; line-height:1.5; color:var(--muted); background:var(--paper); border:1px dashed var(--rule); border-radius:10px; padding:9px 11px}
+.proto-note b{color:var(--ink-2)}
+.proto-note i{font-style:normal; font-weight:600; color:var(--ink-2)}
+.cuenote{font-size:10.5px; line-height:1.45; color:var(--muted); margin:-4px 0 8px}
+.cuenote b{color:var(--ink-2); font-weight:700}
+
+/* ───────── voice test ───────── */
+.vrow{display:flex; align-items:center; gap:10px; padding:8px 0}
+.vrow + .vrow{border-top:1px solid var(--rule-2)}
+.vplay{flex:none; width:34px; height:34px; border-radius:50%; border:1px solid var(--rule); background:var(--paper); color:var(--burgundy); cursor:pointer; font-size:12px; display:flex; align-items:center; justify-content:center; font-family:var(--sans)}
+.vplay.playing{background:var(--burgundy); color:#FFF8EC; border-color:var(--burgundy)}
+.vmeta{flex:1; min-width:0}
+.vmeta b{font-size:12.5px; display:block; line-height:1.25}
+.vmeta span{font-size:10.5px; color:var(--muted); display:block; line-height:1.3}
+.vdur{font-size:10.5px; color:var(--faint); font-variant-numeric:tabular-nums}
+.vnote{font-size:11px; color:var(--muted); margin-bottom:4px; line-height:1.4}
+
+footer{padding:8px 18px 26px; text-align:center; font-size:10.5px; color:var(--faint); line-height:1.6}
+footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span>The Real Korean Series · Book 01</span>
+      <span class="badge">FREE AUDIO</span>
+    </div>
+    <h1>K-Drama &amp; Variety<br>Real Korean</h1>
+    <p class="sub">Scan · tap · listen. Standard Korean pronunciation, three speeds, and a silent gap after every line — your turn to speak.</p>
+    <div class="lang"><span>No app</span><span>No sign-up</span><span>No ads</span><span>Works on any phone</span></div>
+  </header>
+
+  <main>
+    <!-- ───── PLAYER ───── -->
+    <section class="card player" id="playerCard" aria-label="Audio player">
+      <div class="now-head">
+        <div class="bignum" id="pNum">01</div>
+        <div class="now-meta">
+          <div class="eyebrow" id="pEyebrow">Chapter 01 · Sample track</div>
+          <h2 id="pTitle">Reactions &amp; Everyday Real Talk</h2>
+          <div class="kr" id="pKr">반응 · 실전 리얼 토크</div>
+        </div>
+      </div>
+
+      <ol class="steps" id="steps" aria-label="Three-step practice guide">
+        <li data-step="listen">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5H4z"/><path d="M15 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M17.7 6a8.4 8.4 0 0 1 0 12"/></svg></span>
+          <b>LISTEN</b><small>3 readings: slow, medium, natural</small>
+        </li>
+        <li data-step="repeat">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></span>
+          <b>REPEAT</b><small>Say it out loud in the silent gap</small>
+        </li>
+        <li data-step="write">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.2L16.6 4.2a2.1 2.1 0 0 1 3 3L8 18.8 4 20z"/><path d="M14.5 6.5l3 3"/><path d="M4 20h6"/></svg></span>
+          <b>WRITE</b><small>Trace &amp; write it 3× in your book</small>
+        </li>
+      </ol>
+
+      <div id="live">
+        <div class="nowline"><span class="dot"></span><span id="nowLine">Ready — press play</span></div>
+
+        <div class="scrub" id="scrub" role="slider" aria-label="Seek in track" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0" tabindex="0">
+          <div class="scrub-fill" id="scrubFill"></div>
+          <div class="scrub-knob" id="scrubKnob"></div>
+        </div>
+        <div class="times"><span id="tCur">0:00</span><span id="tDur">0:42</span></div>
+
+        <div class="controls">
+          <button class="ctl small" id="b5" type="button" aria-label="Back 5 seconds">−5<span>s</span></button>
+          <button class="ctl play paused-state" id="playBtn" type="button" aria-label="Play">
+            <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z"/></svg>
+            <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+          </button>
+          <button class="ctl small" id="f5" type="button" aria-label="Forward 5 seconds">+5<span>s</span></button>
+        </div>
+
+        <div class="speed">
+          <span class="slabel">Speed</span>
+          <div class="speed-btns" id="speedBtns" role="group" aria-label="Playback speed">
+            <button type="button" data-rate="0.75">0.75×</button>
+            <button type="button" data-rate="0.85">0.85×</button>
+            <button type="button" data-rate="1" class="on">1.0×</button>
+            <button type="button" data-rate="1.15">1.15×</button>
+          </div>
+        </div>
+        <p class="speed-hint">Slower speeds stretch the voice <i>and</i> every practice gap — <b>0.75×</b> is your day-one setting.</p>
+      </div>
+
+      <div id="soon" hidden>
+        <div class="soon-box">
+          <div class="soon-t">Full track coming soon</div>
+          <p>This prototype carries the Chapter 01 sample track (expressions 01–03 of 15). All ten chapters and the bonus group-chat slang track will go live right here in the full edition.</p>
+          <a class="btn-go" href="#ch01">Listen to the Chapter 01 sample</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── ON THIS TRACK ───── -->
+    <section class="card" id="cueCard" aria-label="Track contents">
+      <div class="card-h"><h3>On this track</h3><span>tap a time to jump</span></div>
+      <p class="cuenote">Prototype sample: <b>0.80× / 0.90× / 1.00×</b> · gaps 2.5 s / 2.5 s / 3.0 s. Full edition: <b>0.78× / 0.88× / 1.00×</b> · gaps 2.8 s / 2.8 s / 3.2 s+.</p>
+      <button class="intro-link" id="introLink" type="button">↺ Intro · 0:00</button>
+      <div id="cueRows"></div>
+    </section>
+
+    <!-- ───── CHAPTERS ───── -->
+    <section class="card" aria-label="Chapters">
+      <div class="card-h"><h3>Chapters</h3><span>10 chapters + bonus</span></div>
+      <nav class="chap-list" id="chapList"></nav>
+    </section>
+
+    <!-- ───── HOW TO USE ───── -->
+    <section class="card guide" id="guideCard" aria-label="How to use this audio">
+      <div class="card-h"><h3>How to Use This Audio</h3><span>read once</span></div>
+      <p class="g-lede">Every chapter has its own audio track. Open this page from the QR code at the start of the chapter — or pick a chapter above — and press play. The narrator reads each expression three times: <b>slow (0.78×)</b>, <b>medium (0.88×)</b>, then <b>natural (1.00×)</b>. After every reading the voice stops and leaves a silent gap — at least <b>2.8 s</b> after the slow and medium rounds and <b>3.2 s</b> after the natural round (longer lines get a longer gap). That gap is your turn.</p>
+
+      <ol class="g-steps">
+        <li><span class="gn">1</span><div class="gt"><b>LISTEN.</b> Keep your finger on the expression in this book while the narrator says it. Follow the Hangul with your eyes — don't read the romanization yet.</div></li>
+        <li><span class="gn r">2</span><div class="gt"><b>REPEAT.</b> When the voice stops, say the expression out loud in the silent gap. Copy the rhythm and the melody, not just the sounds. If the gap feels too short, tap <kbd>0.75×</kbd> — it slows the voice and stretches every gap.</div></li>
+        <li><span class="gn w">3</span><div class="gt"><b>WRITE.</b> On the last, natural-speed round, say it once more — then trace the pale letters in your book and write the expression three times on the blank line.</div></li>
+      </ol>
+
+      <div class="tip-box">
+        <h4>Tips for the gaps</h4>
+        <ul>
+          <li>Too fast to follow? Tap <kbd>0.75×</kbd> or <kbd>0.85×</kbd>. Speeds change the voice <i>and</i> the gap, so slow is always easier.</li>
+          <li>Feeling confident? Try <kbd>1.15×</kbd> on the second day.</li>
+          <li>Missed a line? Tap <kbd>−5s</kbd>, or tap its time under <b>On this track</b>.</li>
+          <li>No need to look at the screen: one chapter is only about three and a half minutes. Listen on the bus and repeat under your breath — then write by hand at your desk.</li>
+          <li>Do one page a day (three expressions). A chapter takes a week; the whole book takes ten.</li>
+        </ul>
+      </div>
+      <p class="proto-note"><b>Prototype note.</b> The Chapter 01 sample above was recorded before the final settings were fixed, with the calm woman voice (<i>ko-kr-storyteller-9</i>): it plays 0.80× / 0.90× / 1.00× with 2.5 s / 2.5 s / 3.0 s gaps. The full edition — all ten chapters and the bonus slang track — is confirmed with the bright woman voice (<i>ko-kr-assistant-3</i>) at 0.78× / 0.88× / 1.00× and gaps of at least 2.8 s / 2.8 s / 3.2 s.</p>
+    </section>
+
+    <!-- ───── VOICE TEST ───── -->
+    <section class="card" aria-label="Narrator voice test">
+      <div class="card-h"><h3>Narrator voice test</h3><span>same line · 3 voices</span></div>
+      <p class="vnote">One take each of <b>대박</b> (dae-bak, “No way!”) at natural speed. The narrator for the full edition is confirmed as the <b>bright woman</b> (middle row). The prototype Ch.01 sample above was recorded earlier with the calm woman voice — the final tracks will use the bright woman.</p>
+      <div class="vrow" data-src="audio/voice_compare_woman_calm.mp3" data-dur="0.6">
+        <button class="vplay" type="button" aria-label="Play calm woman voice sample">▶</button>
+        <div class="vmeta"><b>Calm woman</b><span>ko-kr-storyteller-9 · teacher tone — prototype sample voice</span></div>
+        <span class="vdur">0:01</span>
+      </div>
+      <div class="vrow" data-src="audio/voice_compare_woman_bright.mp3" data-dur="0.5">
+        <button class="vplay" type="button" aria-label="Play bright woman voice sample">▶</button>
+        <div class="vmeta"><b>Bright woman · confirmed narrator</b><span>ko-kr-assistant-3 · light, crisp and clear — voice of the full edition</span></div>
+        <span class="vdur">0:01</span>
+      </div>
+      <div class="vrow" data-src="audio/voice_compare_man_warm.mp3" data-dur="0.6">
+        <button class="vplay" type="button" aria-label="Play warm man voice sample">▶</button>
+        <div class="vmeta"><b>Warm man</b><span>ko-kr-assistant-5 · low and friendly</span></div>
+        <span class="vdur">0:01</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>The Real Korean Series · Book 01</b><br>
+    K-Drama &amp; Variety Real Korean — Audio Companion · prototype build<br>
+    Free forever · no app, no sign-up, no ads
+  </footer>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+(function(){
+  "use strict";
+  const CHAPTERS = [
+    {slug:"ch01", num:"01", title:"Reactions & Everyday Real Talk", kr:"반응 · 실전 리얼 토크", ready:true},
+    {slug:"ch02", num:"02", title:"Teasing & Banter", kr:"놀리기 · 받아치기"},
+    {slug:"ch03", num:"03", title:"Empathy & Comfort", kr:"공감 · 위로"},
+    {slug:"ch04", num:"04", title:"Dating & Flirting", kr:"썸 · 연애"},
+    {slug:"ch05", num:"05", title:"Food & Hangouts", kr:"먹방 · 약속"},
+    {slug:"ch06", num:"06", title:"Tired & Stressed", kr:"지침 · 스트레스"},
+    {slug:"ch07", num:"07", title:"Honesty & Secrets", kr:"솔직 · 비밀"},
+    {slug:"ch08", num:"08", title:"Money & Work Life", kr:"돈 · 회사 생활"},
+    {slug:"ch09", num:"09", title:"Friends & Group Chat", kr:"친구 · 단톡방"},
+    {slug:"ch10", num:"10", title:"Variety Show Classics", kr:"예능 레전드 리액션"},
+    {slug:"slang", num:"★", title:"Bonus · The Group-Chat Survival Kit", kr:"단톡방 줄임말 8종"}
+  ];
+  const SAMPLE = {
+    src:"audio/sample_ch01_3expr_3rep_shadowing.mp3",
+    dur:42.35,
+    eyebrow:"Chapter 01 · Sample track",
+    note:"sample · expressions 01–03 of 15"
+  };
+  // Ch.01 sample · cue points (seconds) from cue_sheet_ch01_sample.json
+  const EXPRS = [
+    {ko:"대박", ro:"dae-bak", en:"No way! / Awesome! / That’s insane!",
+     times:[8.96,12.15,15.27], gaps:[9.65,12.77], write:15.84},
+    {ko:"진짜?", ro:"jin-jja?", en:"Really? / For real? / Seriously?",
+     times:[20.19,23.44,26.60], gaps:[20.94,24.10], write:27.21},
+    {ko:"미쳤다", ro:"mi-chyeot-da", en:"That’s insane! / This is crazy good!",
+     times:[31.56,35.09,38.51], gaps:[32.59,36.01], write:39.35}
+  ];
+  const ROUNDS = ["0.80× slow","0.90× medium","1.00× natural"];
+
+  // Timeline used for the live "now" line + step highlight
+  const TL = [{t:0, step:null, text:"Intro · Listen, repeat out loud, write ×3"}];
+  EXPRS.forEach(function(e){
+    e.times.forEach(function(t,r){ TL.push({t:t, step:"listen", text:"LISTEN · "+e.ko+" — "+ROUNDS[r]}); });
+    TL.push({t:e.gaps[0], step:"repeat", text:"REPEAT · "+e.ko+" — say it out loud"});
+    TL.push({t:e.gaps[1], step:"repeat", text:"REPEAT · "+e.ko+" — say it out loud"});
+    TL.push({t:e.write, step:"write", text:"WRITE · "+e.ko+" — say it again, then write it 3×"});
+  });
+  TL.sort(function(a,b){ return a.t-b.t; });
+
+  const $ = function(id){ return document.getElementById(id); };
+  const audio = $("audio");
+  const playBtn = $("playBtn"), icoPlay = $("icoPlay"), icoPause = $("icoPause");
+  const scrub = $("scrub"), fill = $("scrubFill"), knob = $("scrubKnob");
+  const tCur = $("tCur"), tDur = $("tDur"), nowLine = $("nowLine");
+  const live = $("live"), soon = $("soon"), cueCard = $("cueCard"), playerCard = $("playerCard");
+  const steps = Array.prototype.slice.call(document.querySelectorAll("#steps li"));
+  const speedBtns = $("speedBtns");
+  let cur = "ch01", curDur = SAMPLE.dur, rate = 1, dragging = false, raf = null;
+
+  function fmt(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    const m = Math.floor(s/60), sec = Math.floor(s%60);
+    return m + ":" + (sec<10 ? "0" : "") + sec;
+  }
+
+  // ── chapters list ──
+  function renderChapters(){
+    const nav = $("chapList");
+    nav.innerHTML = "";
+    CHAPTERS.forEach(function(c){
+      const a = document.createElement("a");
+      a.className = "chap" + (c.ready ? " ready" : "") + (c.slug === cur ? " on" : "");
+      a.href = "#" + c.slug;
+      a.dataset.slug = c.slug;
+      a.innerHTML = '<span class="cnum">' + c.num + '</span>' +
+        '<span class="cmid"><span class="ct">' + c.title + '</span><br><span class="ckr">' + c.kr + '</span></span>' +
+        '<span class="cst">' + (c.ready ? '▶ Sample' : 'Soon') + '</span>';
+      nav.appendChild(a);
+    });
+  }
+
+  // ── cue list (ch01 only) ──
+  function renderCues(){
+    const box = $("cueRows");
+    box.innerHTML = "";
+    EXPRS.forEach(function(e, i){
+      const row = document.createElement("div");
+      row.className = "cue-row";
+      let chips = "";
+      e.times.forEach(function(t, r){
+        chips += '<button class="chip" type="button" data-t="' + t + '" aria-label="Jump to ' + e.ko + ' ' + ROUNDS[r] + '">' +
+          ROUNDS[r].split(" ")[0] + '<i>' + fmt(t) + '</i></button>';
+      });
+      row.innerHTML = '<span class="cue-n">' + ("0" + (i+1)).slice(-2) + '</span>' +
+        '<div class="cue-mid"><div class="cue-k">' + e.ko + '<small>' + e.ro + '</small></div>' +
+        '<div class="cue-e">' + e.en + '</div></div>' +
+        '<div class="cue-chips">' + chips + '</div>';
+      box.appendChild(row);
+    });
+    box.addEventListener("click", function(ev){
+      const b = ev.target.closest(".chip");
+      if(!b) return;
+      seek(+b.dataset.t, true);
+    });
+  }
+
+  function route(){
+    const h = (location.hash || "").replace("#", "");
+    if(h === "top" || h === ""){
+      cur = "ch01";
+      window.scrollTo({top:0, behavior:"auto"});
+    } else if(CHAPTERS.some(function(c){ return c.slug === h; })) {
+      cur = h;
+    } else {
+      cur = "ch01";
+    }
+    applyChapter();
+  }
+
+  function applyChapter(){
+    const c = CHAPTERS.find(function(x){ return x.slug === cur; });
+    renderChapters();
+    $("pNum").textContent = c.num;
+    $("pTitle").textContent = c.title;
+    $("pKr").textContent = c.kr;
+    if(c.slug === "ch01"){
+      $("pEyebrow").textContent = SAMPLE.eyebrow;
+      live.hidden = false; soon.hidden = true; cueCard.hidden = false;
+      if(!audio.src || audio.src.indexOf("sample_ch01") === -1){
+        audio.src = SAMPLE.src;
+        audio.load();
+      }
+      curDur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : SAMPLE.dur;
+      tDur.textContent = fmt(curDur);
+      setRate(rate);
+    } else {
+      $("pEyebrow").textContent = "Chapter " + c.num + " · Full edition";
+      live.hidden = true; soon.hidden = false; cueCard.hidden = true;
+      pauseAudio();
+    }
+    setStep(null);
+  }
+
+  // ── playback ──
+  function setStep(step){
+    steps.forEach(function(li){ li.classList.toggle("act", li.dataset.step === step); });
+  }
+  function setNow(sec){
+    let idx = 0;
+    for(let i=0; i<TL.length; i++){ if(TL[i].t <= sec + 0.05) idx = i; else break; }
+    const item = TL[idx];
+    nowLine.textContent = item.text;
+    setStep(item.step);
+    // active chip
+    let activeChip = null;
+    document.querySelectorAll(".chip").forEach(function(ch){
+      const t = +ch.dataset.t;
+      const next = +(((Array.from(ch.parentNode.children))[Array.from(ch.parentNode.children).indexOf(ch)+1] || {dataset:{t:999}}).dataset.t);
+      const on = sec + 0.05 >= t && sec + 0.05 < next;
+      ch.classList.toggle("act", on);
+      if(on) activeChip = ch;
+    });
+    if(!activeChip){ document.querySelectorAll(".chip.act").forEach(function(ch){ ch.classList.remove("act"); }); }
+  }
+  function renderProgress(){
+    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
+    const p = Math.max(0, Math.min(1, (audio.currentTime || 0) / d));
+    fill.style.width = (p * 100) + "%";
+    knob.style.left = (p * 100) + "%";
+    tCur.textContent = fmt(audio.currentTime || 0);
+    scrub.setAttribute("aria-valuenow", Math.round(audio.currentTime || 0));
+  }
+  function tick(){
+    renderProgress();
+    setNow(audio.currentTime || 0);
+    if(!audio.paused && !audio.ended){ raf = requestAnimationFrame(tick); }
+  }
+  function setPlayUI(playing){
+    playerCard.classList.toggle("playing", playing);
+    icoPlay.hidden = playing;
+    icoPause.hidden = !playing;
+    playBtn.classList.toggle("paused-state", !playing);
+    playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+    if(playing){ cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+  }
+  function playAudio(){
+    if(cur !== "ch01") return;
+    if(!audio.src) audio.src = SAMPLE.src;
+    const pr = audio.play();
+    if(pr && pr.catch) pr.catch(function(){ setPlayUI(false); });
+  }
+  function pauseAudio(){ audio.pause(); setPlayUI(false); }
+  function toggle(){ if(audio.paused) playAudio(); else pauseAudio(); }
+  function seek(sec, autoplay){
+    if(cur !== "ch01") return;
+    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
+    audio.currentTime = Math.max(0, Math.min(d - 0.05, sec));
+    renderProgress(); setNow(audio.currentTime);
+    if(autoplay && audio.paused) playAudio();
+  }
+  function setRate(r){
+    rate = r;
+    audio.playbackRate = r;
+    audio.defaultPlaybackRate = r;
+    speedBtns.querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("on", +b.dataset.rate === r);
+    });
+  }
+
+  playBtn.addEventListener("click", toggle);
+  $("b5").addEventListener("click", function(){ seek((audio.currentTime || 0) - 5, false); });
+  $("f5").addEventListener("click", function(){ seek((audio.currentTime || 0) + 5, false); });
+  $("introLink").addEventListener("click", function(){ seek(0, true); });
+  speedBtns.addEventListener("click", function(ev){
+    const b = ev.target.closest("button[data-rate]");
+    if(b) setRate(+b.dataset.rate);
+  });
+
+  // scrub: tap or drag
+  function scrubTo(ev){
+    const rect = scrub.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+    const d = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : curDur;
+    return x * d;
+  }
+  scrub.addEventListener("pointerdown", function(ev){
+    if(cur !== "ch01") return;
+    dragging = true; scrub.setPointerCapture(ev.pointerId);
+    const s = scrubTo(ev); audio.currentTime = s; renderProgress(); setNow(s);
+  });
+  scrub.addEventListener("pointermove", function(ev){
+    if(!dragging) return;
+    const s = scrubTo(ev); audio.currentTime = s; renderProgress(); setNow(s);
+  });
+  scrub.addEventListener("pointerup", function(ev){
+    dragging = false;
+    if(cur === "ch01" && audio.paused) playAudio();
+  });
+  scrub.addEventListener("keydown", function(ev){
+    if(ev.key === "ArrowRight"){ seek((audio.currentTime || 0) + 2, false); ev.preventDefault(); }
+    if(ev.key === "ArrowLeft"){ seek((audio.currentTime || 0) - 2, false); ev.preventDefault(); }
+    if(ev.key === " "){ toggle(); ev.preventDefault(); }
+  });
+
+  audio.addEventListener("loadedmetadata", function(){
+    if(cur === "ch01" && isFinite(audio.duration)){
+      curDur = audio.duration; tDur.textContent = fmt(curDur);
+    }
+  });
+  audio.addEventListener("play", function(){ setPlayUI(true); });
+  audio.addEventListener("pause", function(){ setPlayUI(false); renderProgress(); });
+  audio.addEventListener("ended", function(){ setPlayUI(false); renderProgress(); setNow(curDur); });
+  audio.addEventListener("timeupdate", function(){ if(audio.paused) { renderProgress(); } });
+
+  // ── voice test clips ──
+  const vAudios = [];
+  document.querySelectorAll(".vrow").forEach(function(row){
+    const a = new Audio();
+    a.preload = "none";
+    a.src = row.dataset.src;
+    const btn = row.querySelector(".vplay");
+    btn.addEventListener("click", function(){
+      const playing = !a.paused;
+      vAudios.forEach(function(v){ v.audio.pause(); v.btn.textContent = "▶"; v.btn.classList.remove("playing"); });
+      if(!playing){
+        a.currentTime = 0;
+        a.play().then(function(){ btn.textContent = "❚❚"; btn.classList.add("playing"); })
+          .catch(function(){ btn.textContent = "▶"; });
+      }
+    });
+    a.addEventListener("ended", function(){ btn.textContent = "▶"; btn.classList.remove("playing"); });
+    vAudios.push({audio:a, btn:btn});
+  });
+
+  window.addEventListener("hashchange", route);
+  renderCues();
+  route();
+})();
+</script>
+</body>
+</html>

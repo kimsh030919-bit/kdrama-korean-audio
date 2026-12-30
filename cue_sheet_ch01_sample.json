@@ -1,0 +1,184 @@
+{
+  "file": "audio/sample_ch01_3expr_3rep_shadowing.mp3",
+  "total_seconds": 42.347,
+  "sample_rate_hz": 44100,
+  "channels": 1,
+  "intro_text": "Chapter One. Listen carefully, repeat out loud, and write each expression three times.",
+  "expressions": [
+    "대박",
+    "진짜?",
+    "미쳤다"
+  ],
+  "rule": {
+    "gap_factor": 1.4,
+    "gap_min_rounds_1_2": 2.5,
+    "gap_min_round_3": 3.0,
+    "pause_between_expressions": 1.2
+  },
+  "timeline": [
+    {
+      "kind": "intro",
+      "note": "English intro · Aoede",
+      "start": 0.0,
+      "dur": 7.81
+    },
+    {
+      "kind": "pause",
+      "note": "breath before first expression",
+      "start": 7.81,
+      "dur": 1.0
+    },
+    {
+      "kind": "chime",
+      "note": "bell before expression 01",
+      "start": 8.81,
+      "dur": 0.15
+    },
+    {
+      "kind": "speech",
+      "note": "expr 01 「대박」 round 1 · 0.80x · 0.69s",
+      "start": 8.96,
+      "dur": 0.695
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 1 · 2.50s (min 2.5s)",
+      "start": 9.655,
+      "dur": 2.5
+    },
+    {
+      "kind": "speech",
+      "note": "expr 01 「대박」 round 2 · 0.90x · 0.62s",
+      "start": 12.155,
+      "dur": 0.618
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 2 · 2.50s (min 2.5s)",
+      "start": 12.773,
+      "dur": 2.5
+    },
+    {
+      "kind": "speech",
+      "note": "expr 01 「대박」 round 3 · 1.00x · 0.57s",
+      "start": 15.273,
+      "dur": 0.57
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 3 · 3.00s (min 3.0s)",
+      "start": 15.843,
+      "dur": 3.0
+    },
+    {
+      "kind": "pause",
+      "note": "between expressions",
+      "start": 18.843,
+      "dur": 1.2
+    },
+    {
+      "kind": "chime",
+      "note": "bell before expression 02",
+      "start": 20.043,
+      "dur": 0.15
+    },
+    {
+      "kind": "speech",
+      "note": "expr 02 「진짜?」 round 1 · 0.80x · 0.75s",
+      "start": 20.193,
+      "dur": 0.746
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 1 · 2.50s (min 2.5s)",
+      "start": 20.939,
+      "dur": 2.5
+    },
+    {
+      "kind": "speech",
+      "note": "expr 02 「진짜?」 round 2 · 0.90x · 0.66s",
+      "start": 23.439,
+      "dur": 0.66
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 2 · 2.50s (min 2.5s)",
+      "start": 24.099,
+      "dur": 2.5
+    },
+    {
+      "kind": "speech",
+      "note": "expr 02 「진짜?」 round 3 · 1.00x · 0.61s",
+      "start": 26.599,
+      "dur": 0.61
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 3 · 3.00s (min 3.0s)",
+      "start": 27.209,
+      "dur": 3.0
+    },
+    {
+      "kind": "pause",
+      "note": "between expressions",
+      "start": 30.209,
+      "dur": 1.2
+    },
+    {
+      "kind": "chime",
+      "note": "bell before expression 03",
+      "start": 31.409,
+      "dur": 0.15
+    },
+    {
+      "kind": "speech",
+      "note": "expr 03 「미쳤다」 round 1 · 0.80x · 1.03s",
+      "start": 31.559,
+      "dur": 1.032
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 1 · 2.50s (min 2.5s)",
+      "start": 32.591,
+      "dur": 2.5
+    },
+    {
+      "kind": "speech",
+      "note": "expr 03 「미쳤다」 round 2 · 0.90x · 0.92s",
+      "start": 35.091,
+      "dur": 0.915
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 2 · 2.50s (min 2.5s)",
+      "start": 36.007,
+      "dur": 2.5
+    },
+    {
+      "kind": "speech",
+      "note": "expr 03 「미쳤다」 round 3 · 1.00x · 0.84s",
+      "start": 38.507,
+      "dur": 0.84
+    },
+    {
+      "kind": "shadow_gap",
+      "note": "repeat aloud after round 3 · 3.00s (min 3.0s)",
+      "start": 39.347,
+      "dur": 3.0
+    }
+  ],
+  "voice_compare": {
+    "voice_compare_woman_calm.mp3": {
+      "seconds": 0.57,
+      "voice": "cmp_calm"
+    },
+    "voice_compare_woman_bright.mp3": {
+      "seconds": 0.51,
+      "voice": "cmp_bright"
+    },
+    "voice_compare_man_warm.mp3": {
+      "seconds": 0.64,
+      "voice": "cmp_man"
+    }
+  }
+}
