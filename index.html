@@ -3100,7 +3100,7 @@ footer b{color:var(--muted); font-weight:700; letter-spacing:.04em}
 
   // ── routing ──
   function route(){
-    var h = (location.hash || "").replace("#", "");
+    var h = (location.hash || "").replace("#", "").toLowerCase();
     var idx = trackBySlug(h);
     if(h === "top" || h === "" || idx < 0){
       if(h !== "top" && h !== ""){ location.hash = TRACKS[cur].anchor; return; }
